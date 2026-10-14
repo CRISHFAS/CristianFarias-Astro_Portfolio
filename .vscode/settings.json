@@ -1,6 +1,5 @@
 {
-  "conventionalCommits.scopes": [
-    "cv",
-    "hero"
-  ]
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
 }

@@ -6,7 +6,7 @@ import { defaultLang } from './src/i18n/ui';
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://cristianfarias-astro-portfolio.netlify.app",
+  site: "https://cristianfarias-astro-portfolio.netlify.app/",
   vite: {
     plugins: [tailwindcss()],
   },

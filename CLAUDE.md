@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project
 
 Personal portfolio site for Cristian Farias, built as a static Astro 4 site. Deployed to Netlify from.
-Production URL: `https://github.com/CRISHFAS/CristianFarias-Astro_Portfolio`.
+Production URL: `https://cristianfarias-astro-portfolio.netlify.app/`.
 
 Stack: Astro + Tailwind CSS + vanilla TypeScript/JS in `<script>` blocks (no React/Vue). pnpm is the package manager (see workflow), though `package.json` scripts call `astro` directly.
 

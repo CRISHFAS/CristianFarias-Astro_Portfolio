@@ -104,7 +104,6 @@ export const ui = {
         "footer.figma-description": "Curious about the design process? Compare this site with the original Figma I designed — slightly outdated now, but the blueprint this build was based on.",
         "footer.figma-button-text": "View Figma Design",
         "footer.copyright": "Designed & Developed by Cristian Farias.",
-        "footer.built-with": "Built with Astro, Vanilla JS and Tailwind CSS.",
         // 404 page translations
         "404.title": "Page Not Found",
         "404.description": "Oops! It seems you've wandered into a corrupted shrine.",
@@ -207,7 +206,6 @@ export const ui = {
         "footer.figma-description": "¿Curioso sobre el proceso de diseño? Compara este sitio con el Figma original que diseñé — algo desactualizado hoy, pero es la base sobre la que se construyó.",
         "footer.figma-button-text": "Ver diseño en Figma",
         "footer.copyright": "Diseñado y desarrollado por Cristian Farias.",
-        "footer.built-with": "Construído con Astro, Vanilla JS y Tailwind CSS.",
         // 404 page translations
         "404.title": "Página no encontrada",
         "404.description": "¡Ups! Parece que has entrado en un santuario corrupto.",
@@ -310,7 +308,6 @@ export const ui = {
         "footer.figma-description": "Curioso sobre o processo de design? Compare este site com o Figma original que projetei — um pouco desatualizado hoje, mas a base sobre a qual foi construído.",
         "footer.figma-button-text": "Ver design no Figma",
         "footer.copyright": "Projetado & Desenvolvido por Cristian Farias.",
-        "footer.built-with": "Construído com Astro, Vanilla JS e Tailwind CSS.",
         // 404 page translations
         "404.title": "Página Não Encontrada",
         "404.description": "Ops! Parece que você entrou em um santuário corrompido.",

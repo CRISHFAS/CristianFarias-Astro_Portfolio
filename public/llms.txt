@@ -12,10 +12,10 @@ Currently at FloQast (via FullStack Labs), working on a micro-frontend architect
 
 ## Portfolio
 
-- [Portfolio (English)](https://github.com/CRISHFAS/CristianFarias-Astro_Portfolio): Main site
-- [Portfolio (Español)](https://github.com/CRISHFAS/CristianFarias-Astro_Portfolio/es/): Spanish translation
-- [Portfolio (Português)](https://github.com/CRISHFAS/CristianFarias-Astro_Portfolio/pt/): Portuguese translation
-- [CV (PDF)](https://github.com/CRISHFAS/CristianFarias-Astro_Portfolio/cvs/cristian-farias-cv.pdf): Resume
+- [Portfolio (English)](https://cristianfarias-astro-portfolio.netlify.app/): Main site
+- [Portfolio (Español)](https://cristianfarias-astro-portfolio.netlify.app/es/): Spanish translation
+- [Portfolio (Português)](https://cristianfarias-astro-portfolio.netlify.app/pt/): Portuguese translation
+- [CV (PDF)](https://cristianfarias-astro-portfolio.netlify.app/cvs/cristian-farias-cv.pdf): Resume
 
 ## Skills
 
