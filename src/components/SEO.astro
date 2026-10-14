@@ -1,7 +1,11 @@
 ---
 import { getImage } from "astro:assets";
-import ProfilePic from "../images/profile-pic.webp";
-import { getLangFromUrl, useTranslations, getLocalizedUrl } from "../i18n/utils";
+import ProfilePic from "../images/profile-pic.png";
+import {
+	getLangFromUrl,
+	useTranslations,
+	getLocalizedUrl,
+} from "../i18n/utils";
 import { languages } from "../i18n/ui";
 import { BASE_URL, SITE_URL } from "../utils/constants";
 
@@ -132,20 +136,33 @@ const jsonLd = {
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content="Cristian Farias" />
-<meta name="robots" content={blockCanonical ? "noindex,nofollow" : "index,follow"} />
+<meta
+	name="robots"
+	content={blockCanonical ? "noindex,nofollow" : "index,follow"}
+/>
 <meta name="theme-color" content="#33A0B3" />
 <meta name="color-scheme" content="dark" />
 <meta name="application-name" content="Cristian Farias" />
 <!--<meta name="google-site-verification" content="-UIug7tDK_z1SBWDZN43q2WFU59vLHVYT-tAGETO-V0" />-->
 
-{!blockCanonical && (
-	<link rel="preload" as="image" href={heroImage.src} type="image/webp" fetchpriority="high" />
-)}
+{
+	!blockCanonical && (
+		<link
+			rel="preload"
+			as="image"
+			href={heroImage.src}
+			type="image/webp"
+			fetchpriority="high"
+		/>
+	)
+}
 
 {!blockCanonical && <link rel="canonical" href={transformedSiteURL} />}
-{languageAlternates.map(({ hreflang, href }) => (
-	<link rel="alternate" hreflang={hreflang} href={href} />
-))}
+{
+	languageAlternates.map(({ hreflang, href }) => (
+		<link rel="alternate" hreflang={hreflang} href={href} />
+	))
+}
 <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
 
 <meta property="og:type" content="profile" />
@@ -176,4 +193,8 @@ const jsonLd = {
 <link rel="apple-touch-icon" href={`${BASE_URL}/apple-touch-icon.png`} />
 <link rel="manifest" href={`${BASE_URL}/manifest.webmanifest`} />
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+<script
+	type="application/ld+json"
+	is:inline
+	set:html={JSON.stringify(jsonLd)}
+/>
