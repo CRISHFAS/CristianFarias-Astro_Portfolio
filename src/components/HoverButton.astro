@@ -1,24 +1,24 @@
 ---
 const {
-    id = "language-dropdown-dialog",
-    py = "py-3",
-    px = "px-7",
-    size = "",
-    href = "",
-    ariaLabel = "",
-    classStyles = "",
-    target = "_blank",
-    ...props
+	id = "language-dropdown-dialog",
+	py = "py-3",
+	px = "px-7",
+	size = "",
+	href = "",
+	ariaLabel = "",
+	classStyles = "",
+	target = "_blank",
+	...props
 } = Astro.props;
 ---
 
 <a
-    href={href}
-    target={target}
-    rel="noopener noreferrer"
-    aria-label={ariaLabel}
-    {...props}
-    class={`relative z-0 flex justify-center items-center gap-2 overflow-hidden rounded-full border
+	href={href}
+	target={target}
+	rel="noopener noreferrer"
+	aria-label={ariaLabel}
+	{...props}
+	class={`relative z-0 flex justify-center items-center gap-2 overflow-hidden rounded-full border
             text-base border-blue-600 ${px} ${py} ${size} font-semibold
             text-blue-600 transition-all duration-500 sm:text-lg ${classStyles}
             
@@ -35,5 +35,5 @@ const {
             active:scale-95
             `}
 >
-    <slot />
+	<slot />
 </a>

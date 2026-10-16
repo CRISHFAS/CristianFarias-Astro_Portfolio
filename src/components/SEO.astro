@@ -143,26 +143,21 @@ const jsonLd = {
 <meta name="theme-color" content="#33A0B3" />
 <meta name="color-scheme" content="dark" />
 <meta name="application-name" content="Cristian Farias" />
-<!--<meta name="google-site-verification" content="-UIug7tDK_z1SBWDZN43q2WFU59vLHVYT-tAGETO-V0" />-->
 
-{
-	!blockCanonical && (
-		<link
-			rel="preload"
-			as="image"
-			href={heroImage.src}
-			type="image/webp"
-			fetchpriority="high"
-		/>
-	)
-}
+{!blockCanonical && (
+	<link
+		rel="preload"
+		as="image"
+		href={heroImage.src}
+		type="image/webp"
+		fetchpriority="high"
+	/>
+)}
 
 {!blockCanonical && <link rel="canonical" href={transformedSiteURL} />}
-{
-	languageAlternates.map(({ hreflang, href }) => (
-		<link rel="alternate" hreflang={hreflang} href={href} />
-	))
-}
+{languageAlternates.map(({ hreflang, href }) => (
+	<link rel="alternate" hreflang={hreflang} href={href} />
+))}
 <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
 
 <meta property="og:type" content="profile" />

@@ -11,10 +11,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<Layout
-	title={t("site.title")}
-	description={t("site.description")}
->
+<Layout title={t("site.title")} description={t("site.description")}>
 	<main class="relative overflow-clip transition-all">
 		<Header />
 		<div id="about-me" class="px-4 pb-12 md:px-8">
