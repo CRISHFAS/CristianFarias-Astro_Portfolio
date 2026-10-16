@@ -1,5 +1,5 @@
 {
-  "name": "matiasm-v01",
+  "name": "crisianF-v1",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -7,7 +7,9 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
@@ -21,6 +23,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.1",
     "typescript": "^6.0.3"
   }
 }

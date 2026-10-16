@@ -1,0 +1,11 @@
+.agents/
+.claude/
+skills-lock.json
+package-lock.json
+pnpm-lock.yaml
+public/taos.min.js
+public/google*.html
+package.json
+CLAUDE.md
+.vscode/
+public/manifest.webmanifest
