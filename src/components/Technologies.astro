@@ -15,32 +15,32 @@ const techList = ui[lang as keyof typeof ui][
 	"technologies.list"
 ] as readonly TechInfo[];
 
-// Las clases de Tailwind deben escribirse completas (no construirlas con strings)
+// Los nombres deben coincidir exactamente con `name` en technologies.list de ui.js.
+// Las clases de Tailwind deben escribirse completas (no construirlas con strings).
 const TECH_CONFIG = [
 	{ name: "React", classStyles: "bg-black", icon: "react-icon.svg" },
 	{ name: "Next.js", classStyles: "bg-[#D9D9D9]", icon: "nextjs-icon.svg" },
-	{
-		name: "GraphQL",
-		classStyles: "bg-gradient-to-t from-[#1B0514] to-[#37162C]",
-		icon: "graphql-icon.svg",
-	},
-	{ name: "Tailwind CSS", classStyles: "bg-[#fff]", icon: "tailwind-icon.svg" },
 	{
 		name: "TypeScript",
 		classStyles: "bg-[#007ACC]",
 		icon: "typescript-icon.svg",
 	},
-	{ name: "Storybook", classStyles: "bg-[#fff]", icon: "storybook-icon.svg" },
+	{ name: "Tailwind CSS", classStyles: "bg-[#fff]", icon: "tailwind-icon.svg" },
+	{ name: "Java", classStyles: "bg-[#fff]", icon: "java-icon.svg" },
 	{
-		name: "Jest",
-		classStyles: "bg-gradient-to-t from-[#461A20] to-[#77343E]",
-		icon: "jest-icon.svg",
+		name: "Spring Boot",
+		classStyles: "bg-[#fff]",
+		icon: "springboot-icon.svg",
 	},
+	{ name: "Node.js", classStyles: "bg-[#fff]", icon: "nodejs-icon.svg" },
 	{
-		name: "React Testing Library",
-		classStyles: "bg-gradient-to-t from-[#741618] to-[#A92321]",
-		icon: "testinglibrary-icon.svg",
+		name: "PostgreSQL",
+		classStyles: "bg-[#fff]",
+		icon: "postgresql-icon.svg",
 	},
+	{ name: "Apache Kafka", classStyles: "bg-[#fff]", icon: "kafka-icon.svg" },
+	{ name: "Docker", classStyles: "bg-[#fff]", icon: "docker-icon.svg" },
+	{ name: "AWS", classStyles: "bg-[#fff]", icon: "aws-icon.svg" },
 ];
 
 const TECH_LIST = TECH_CONFIG.map(({ name, classStyles, icon }) => {
@@ -66,22 +66,22 @@ const TECH_LIST = TECH_CONFIG.map(({ name, classStyles, icon }) => {
 	/>
 	<div
 		class="flex items-center flex-col bg-slate-900 m-auto rounded-3xl px-2 mt-4 delay-100 duration-600 taos:-translate-x-12.5 taos:opacity-0 [animation-iteration-count:infinite]"
-		data-taos-offset="200"
+		data-taos-offset="80"
 	>
-		<div class="flex overflow-x-scroll hide-scroll-S w-full py-2.5">
+		<div class="flex overflow-x-scroll hide-scroll-bar w-full py-2.5">
 			<div class="flex flex-nowrap m-auto">
 				{TECH_LIST.map((tech, idx) => {
-					const delay = `${100 + idx * 100}ms`;
+					const delay = `${100 + idx * 40}ms`;
 					return (
 						<div
 							style={{ transitionDelay: delay }}
-							class={`relative inline-block mx-1.25 md:mx-3 cursor-pointer my-1 ${delay} duration-450 taos:translate-x-12.5 taos:opacity-0 ease-[ease-out] [animation-iteration-count:infinite]`}
-							data-taos-offset="250"
+							class={`relative inline-block mx-1.25 md:mx-2 lg:mx-3 cursor-pointer my-1 ${delay} duration-450 taos:translate-x-12.5 taos:opacity-0 ease-[ease-out] [animation-iteration-count:infinite]`}
+							data-taos-offset="80"
 							data-tech={JSON.stringify(tech)}
 						>
 							<div
 								data-icon-container
-								class={`flex justify-center items-center size-16 overflow-hidden rounded-2xl duration-300 ease-in-out transition-all shadow-[0_0_5px_1px_rgba(0,0,0,0)] md:hover:scale-110 ${tech.classStyles}`}
+								class={`flex justify-center items-center size-14 lg:size-16 overflow-hidden rounded-2xl duration-300 ease-in-out transition-all shadow-[0_0_5px_1px_rgba(0,0,0,0)] md:hover:scale-110 ${tech.classStyles}`}
 							>
 								<img
 									class="size-[85%]"
@@ -102,8 +102,8 @@ const TECH_LIST = TECH_CONFIG.map(({ name, classStyles, icon }) => {
 	</div>
 	<div
 		id="tech-info-container"
-		class="flex flex-col gap-4 items-center p-0 bg-slate-900 mt-4 rounded-3xl border border-blue-600/20 sm:gap-6 sm:text-left sm:flex-row sm:items-center delay-600 duration-1000 taos:translate-y-12.5 taos:opacity-0 [animation-iteration-count:infinite]"
-		data-taos-offset="250"
+		class="flex flex-col gap-4 items-center p-0 bg-slate-900 mt-4 rounded-3xl border border-blue-600/20 sm:gap-6 sm:text-left sm:flex-row sm:items-center delay-150 duration-700 taos:translate-y-12.5 taos:opacity-0 [animation-iteration-count:infinite]"
+		data-taos-offset="80"
 	>
 		<div class="flex flex-row items-center justify-start w-full bg-linear-to-br from-blue-600 to-slate-900 rounded-2xl p-4 gap-2 sm:justify-center sm:flex-col sm:text-left sm:min-w-48 sm:min-h-44 sm:max-w-48">
 			<div
@@ -159,58 +159,80 @@ const TECH_LIST = TECH_CONFIG.map(({ name, classStyles, icon }) => {
 
 	const infoContainer = $("tech-info-container");
 	const FADE_OUT_MS = 140;
+	const HOVER_DELAY_MS = 90;
+	// En escritorio (ratón) basta con pasar el cursor; en táctil, se toca
+	const canHover = window.matchMedia(
+		"(hover: hover) and (pointer: fine)",
+	).matches;
 	let swapTimer: number | undefined;
+	let hoverTimer: number | undefined;
+	let currentName = (JSON.parse(techContainer[0].dataset.tech!) as Tech).name;
+
+	function selectTech(button: HTMLElement) {
+		const clickedTechnology: Tech = JSON.parse(button.dataset.tech!);
+		if (clickedTechnology.name === currentName) return;
+		currentName = clickedTechnology.name;
+
+		// Manage active indicators (immediate feedback)
+		document
+			.querySelectorAll("[data-circle-active-indicator]")
+			.forEach((indicator) => {
+				indicator.classList.add("hidden");
+			});
+		document.querySelectorAll("[data-icon-container]").forEach((indicator) => {
+			indicator.classList.remove("shadow-blue-600");
+		});
+
+		const circleActiveIndicator = button.querySelector(
+			"[data-circle-active-indicator]",
+		);
+		const iconContainerActiveIndicator = button.querySelector(
+			"[data-icon-container]",
+		);
+		circleActiveIndicator?.classList.remove("hidden");
+		circleActiveIndicator?.classList.add("absolute");
+		iconContainerActiveIndicator?.classList.add("shadow-blue-600");
+
+		// Phase 1: fade the panel out
+		window.clearTimeout(swapTimer);
+		infoContainer.classList.remove("tech-info-entering");
+		void infoContainer.offsetWidth;
+		infoContainer.classList.add("tech-info-leaving");
+
+		// Phase 2: once invisible, swap content and fade back in
+		swapTimer = window.setTimeout(() => {
+			const img = $("details-icon") as HTMLImageElement;
+			const techInfoLeftContainer = $("tech-info-left-container");
+
+			img.src = clickedTechnology.iconRoute;
+			img.alt = `${clickedTechnology.name} logo`;
+			techInfoLeftContainer.className = `${techInfoLeftContainer.dataset.baseStyles} ${clickedTechnology.classStyles}`;
+
+			$("tech-info-subtitle").textContent = clickedTechnology.subtitle;
+			$("tech-info-title").textContent = clickedTechnology.name;
+			$("tech-info-description").textContent = clickedTechnology.description;
+
+			infoContainer.classList.remove("tech-info-leaving");
+			void infoContainer.offsetWidth;
+			infoContainer.classList.add("tech-info-entering");
+		}, FADE_OUT_MS);
+	}
 
 	techContainer.forEach((button) => {
-		button.addEventListener("click", () => {
-			const clickedTechnology: Tech = JSON.parse(button.dataset.tech!);
+		button.addEventListener("click", () => selectTech(button));
 
-			// Manage active indicators (immediate click feedback)
-			document
-				.querySelectorAll("[data-circle-active-indicator]")
-				.forEach((indicator) => {
-					indicator.classList.add("hidden");
-				});
-			document
-				.querySelectorAll("[data-icon-container]")
-				.forEach((indicator) => {
-					indicator.classList.remove("shadow-blue-600");
-				});
-
-			const circleActiveIndicator = button.querySelector(
-				"[data-circle-active-indicator]",
+		if (canHover) {
+			button.addEventListener("mouseenter", () => {
+				window.clearTimeout(hoverTimer);
+				hoverTimer = window.setTimeout(
+					() => selectTech(button),
+					HOVER_DELAY_MS,
+				);
+			});
+			button.addEventListener("mouseleave", () =>
+				window.clearTimeout(hoverTimer),
 			);
-			const iconContainerActiveIndicator = button.querySelector(
-				"[data-icon-container]",
-			);
-			circleActiveIndicator?.classList.remove("hidden");
-			circleActiveIndicator?.classList.add("absolute");
-			iconContainerActiveIndicator?.classList.add("shadow-blue-600");
-
-			// Phase 1: fade the panel out
-			window.clearTimeout(swapTimer);
-			infoContainer.classList.remove("tech-info-entering");
-			void infoContainer.offsetWidth;
-			infoContainer.classList.add("tech-info-leaving");
-
-			// Phase 2: once invisible, swap content and fade back in
-			swapTimer = window.setTimeout(() => {
-				const img = $("details-icon") as HTMLImageElement;
-				const techInfoLeftContainer = $("tech-info-left-container");
-
-				img.src = clickedTechnology.iconRoute;
-				img.alt = `${clickedTechnology.name} logo`;
-				techInfoLeftContainer.className = `${techInfoLeftContainer.dataset.baseStyles} ${clickedTechnology.classStyles}`;
-
-				$("tech-info-subtitle").textContent = clickedTechnology.subtitle;
-				$("tech-info-title").textContent = clickedTechnology.name;
-				$("tech-info-description").textContent = clickedTechnology.description;
-
-				infoContainer.classList.remove("tech-info-leaving");
-				void infoContainer.offsetWidth;
-				infoContainer.classList.add("tech-info-entering");
-			}, FADE_OUT_MS);
-		});
+		}
 	});
 </script>
 <style>
