@@ -1,16 +1,17 @@
 {
   "name": "Cristian Farias",
   "short_name": "Cristian Farias",
-  "description": "Cristian Farias — Full-Stack Developer with 5+ years in React, available for remote work with US/Canada teams.",
-  "start_url": "/portfolio/",
-  "scope": "/portfolio/",
+  "description": "Full-Stack Developer. I design, build and deploy web applications with React, Next.js, Java and Spring Boot, focused on performance and security.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
   "display": "minimal-ui",
   "background_color": "#040c0d",
-  "theme_color": "#33A0B3",
+  "theme_color": "#040c0d",
   "icons": [
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/portfolio/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/portfolio/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/portfolio/android-chrome-512x512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-512x512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

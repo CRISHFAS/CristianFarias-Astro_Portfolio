@@ -1,13 +1,14 @@
-# Cristian Farias — Frontend Engineer
+# Cristian Farias — Full-Stack Developer
 
-> Personal portfolio of Cristian Farias, a FullStack Developer with 5+ years of experience building scalable React and Next.js applications. Based in Posadas, Misiones; available for remote work with US/Canada teams. English C1, Spanish native.
+> Personal portfolio of Cristian Farias, a Full-Stack Developer based in Misiones, Argentina. I design, build and deploy complete web applications, from the interface to the backend, with a focus on performance and security. Open to work: remote or hybrid roles in Argentina and Latin America. Native Spanish speaker.
 
-Currently at FloQast (via FullStack Labs), working on a micro-frontend architecture for 3,000+ Enterprise clients including Zoom and Snowflake. Previously led the frontend team at Kandui.cl, a FinTech startup. H-1B1 visa eligible, full EST/PST timezone overlap.
+Stack: React, Next.js, TypeScript, Tailwind CSS, Java, Spring Boot, Node.js, PostgreSQL, Apache Kafka, Docker and AWS. Also completed a black-box web security audit (PTES methodology) for a public institution, and holds IBM z/OS Mainframe credentials.
 
 ## Identity
 
-- [LinkedIn](https://www.linkedin.com/in/cristian-martin-farias/): Professional profile, work history, and recommendations
-- [GitHub](https://github.com/CRISHFAS): Open source code and contributions
+- [LinkedIn](https://www.linkedin.com/in/cristian-martin-farias/): Professional profile
+- [GitHub](https://github.com/CRISHFAS): Source code and projects
+- [Technical blog](https://craffed-blog.hashnode.dev): Articles on TypeScript design patterns and asynchronous JavaScript
 - [Email](mailto:cristian.farias.martin@gmail.com): Direct contact
 
 ## Portfolio
@@ -17,22 +18,34 @@ Currently at FloQast (via FullStack Labs), working on a micro-frontend architect
 - [Portfolio (Português)](https://cristianfarias-astro-portfolio.netlify.app/pt/): Portuguese translation
 - [CV (PDF)](https://cristianfarias-astro-portfolio.netlify.app/cvs/cristian-farias-cv.pdf): Resume
 
+## Projects
+
+- [Seat reservation system with Kafka](https://github.com/CRISHFAS/reservas-kafka): Event-based concurrency control (only one of several simultaneous requests for the same seat succeeds), live updates over WebSocket, 11 integration tests with Testcontainers, deployed on AWS EC2 with Docker. Java 21, Spring Boot, Kafka, PostgreSQL, React.
+- [Markdown Editor Online](https://github.com/CRISHFAS/Editor-Markdown): Real-time Markdown editor that runs entirely in the browser. Next.js, React, Tailwind CSS.
+- [CI/CD pipeline on AWS](https://github.com/CRISHFAS/gitlab-ci-cd-aws-workshop): Documented GitLab CI/CD pipeline (build, test, deploy to S3) with a Runner on EC2 and an IAM Instance Profile, built in an AWS Workshop lab.
+
+## Web security
+
+- Black-box penetration test of the web infrastructure of a public institution, under a formal contract and authorization, following PTES.
+- 25 findings scored with CVSS v3.1: 6 critical, 9 high, 4 medium and 6 informational.
+- Tools: Kali Linux, Nmap, Burp Suite, Metasploit, sqlmap, Hydra.
+- Details are anonymized for confidentiality.
+
 ## Skills
 
-- Frontend frameworks: React, Next.js
-- Languages: TypeScript, JavaScript (ES6+), HTML5, CSS3
-- State management: Redux, Zustand
-- Architecture: Micro-frontends, Monorepo (Nx), Design Systems, SSR/SSG
-- Testing: Jest, Storybook, React Testing Library, Cypress
-- Performance: Core Web Vitals, accessibility (a11y), responsive design
-- Tooling: Git, CI/CD, Webpack, Vite, Tailwind CSS
-- AI workflows: Claude Code, Cursor, MCP (Model Context Protocol), context engineering, prompt engineering
+- Frontend: React, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS
+- Backend: Java, Spring Boot, Node.js, REST APIs, WebSocket, Apache Kafka
+- Data and infrastructure: PostgreSQL, Docker, AWS (EC2, S3, IAM)
+- Security: web application security testing
+- Mainframe (in training): IBM z/OS, JCL, COBOL
 
 ## Experience
 
-- FloQast (via FullStack Labs) — Frontend Engineer (Nov 2024 – Jan 2026, Remote, US)
-- Kandui.cl — React Engineer / Team Lead (Jan 2020 – Sep 2023, Santiago, Chile)
+- Independent developer (CRAFFED STUDIO) — designed, developed and deployed 6+ websites and web applications for industry, architecture, gastronomy and services.
 
-## Education
+## Education and credentials
 
-- Associate Degree in Software Engineering — Duoc UC (2018 – 2021, Santiago, Chile)
+- Computer Science, Universidad de Buenos Aires (2023–2025, partially completed)
+- IBM: z/OS Mainframe Practitioner and related IBM Z credentials (verifiable on Credly)
+- HackerRank: Software Engineer, Angular (Intermediate)
+- freeCodeCamp: Back End Development and APIs, Responsive Web Design
