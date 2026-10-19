@@ -4,330 +4,525 @@ export const languages = {
 	pt: "Português",
 };
 
+// Mercado objetivo: Argentina / Latinoamérica -> español por defecto
 export const defaultLang = "en";
 
 export const ui = {
 	en: {
-		// Site translations
-		"site.title": "Cristian Farias - Frontend Engineer and React Developer",
+		// Site
+		"site.title": "Cristian Farias - Full-Stack Developer",
 		"site.description":
-			"Cristian Farias — Frontend Engineer with 5+ years in React, available for remote work with US/Canada teams. Specialized in scalable, user-centric UI.",
+			"Full-Stack Developer. I design, build and deploy web applications with React, Next.js, Java and Spring Boot, focused on performance and security.",
 		"site.404-title": "Cristian Farias - Page not found",
-		"site.404-description": "This route has not been found.",
-		"seo.og-image-alt": "Portrait of Cristian Farias, Frontend Engineer.",
-		"seo.job-title": "Frontend Engineer",
-		// Header translations
+		"site.404-description": "This route does not exist or has been moved.",
+		"seo.og-image-alt": "Portrait of Cristian Farias, Full-Stack Developer.",
+		"seo.job-title": "Full-Stack Developer",
+		// Header
 		"header.about-me": "About me",
-		"header.experience": "Experience",
+		"header.projects": "Projects",
+		"header.security": "Security",
 		"header.technologies": "Technologies",
+		"header.credentials": "Credentials",
 		"header.select-label": "Select language",
 		"header.close-button-label": "Close navigation",
-		// Hero translations
-		"hero.headline": "Full Stack Developer",
-		"hero.badge": "Open to Work",
+		// Hero
+		"hero.headline": "Full-Stack Developer",
 		"hero.description":
-			"As a Full-Stack Developer, I specialize in designing and building comprehensive web solutions using React, Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL, and Spring Boot. With a firm commitment to web security best practices, I focus on creating responsive, high-performance software centered on delivering the best possible user experience.",
+			"I design, build and deploy complete web applications, from the interface to the backend, with a focus on performance and security. I work with React, Next.js, TypeScript, Java, Spring Boot, Node.js and PostgreSQL. I built a Kafka-based reservation system deployed on AWS and carried out a web security audit following the PTES methodology.",
 		"hero.download-button": "Download CV",
-		// Experience translations
-		"experience.prefix": "Summary of my",
-		"experience.title": "Professional Experience",
-		"experience.floqast-job-title": "Frontend Engineer",
-		"experience.floqast-job-achievements": [
-			"Built and scaled React components for a micro-frontend architecture, supporting 3,000+ Enterprise clients (e.g., Zoom, Snowflake).",
-			"Integrated AI agents (Cursor, Claude Code) with custom context engineering and workflows to ship production features ~2.5x faster, automating test generation end-to-end.",
-			"Expanded the Flo-UI design system with 25+ reusable React components using Compound Components and Custom Hooks patterns in Storybook, eliminating regression incidents across 14 consuming squads.",
+		// Projects
+		"projects.prefix": "Selected",
+		"projects.title": "Projects",
+		"projects.list": [
+			{
+				title: "Seat reservation system with Kafka",
+				label: "Personal project",
+				achievements: [
+					"Designed event-based concurrency control: when several requests target the same seat at once, only one succeeds.",
+					"Implemented live updates over WebSocket and 11 integration tests with Testcontainers.",
+					"Deployed on AWS EC2 with Docker.",
+				],
+			},
+			{
+				title: "Markdown Editor Online",
+				label: "Personal project",
+				achievements: [
+					"Editor with real-time preview, running entirely in the browser.",
+					"Deployed on Vercel, with the source code available on GitHub.",
+				],
+			},
+			{
+				title: "CI/CD pipeline on AWS",
+				label: "AWS Workshop lab",
+				achievements: [
+					"Documented and reproduced a GitLab CI/CD pipeline (build, test and deploy to S3) with a Runner on EC2 and an IAM Instance Profile.",
+					"Diagnosed and fixed three chained failures in the original workshop.",
+				],
+			},
 		],
-		"experience.kandui-job-title": "React Team Leader",
-		"experience.kandui-job-achievements": [
-			"Led the frontend team of 5 engineers at a FinTech startup, architecting the technical roadmap to build investment web apps from scratch.",
-			"Mentored junior engineers and enforced strict code reviews, improving team delivery speed.",
+		"projects.view-code": "View code",
+		"projects.view-site": "View site",
+		// Security
+		"security.prefix": "Case study",
+		"security.title": "Web security audit",
+		"security.intro":
+			"Black-box penetration test on the web infrastructure of a public institution, with a formal contract and authorization, following the PTES methodology.",
+		"security.totals": [
+			{ value: 6, label: "Critical" },
+			{ value: 9, label: "High" },
+			{ value: 4, label: "Medium" },
+			{ value: 6, label: "Informational" },
 		],
-		"experience.rg-corp-job-title": "React Engineer",
-		"experience.rg-corp-job-achievements": [
-			"Developed accessible (a11y) KYC onboarding forms with React and TypeScript, increasing completion rates from 56% up to ~97%.",
-			"Refactored 80+ legacy class-based React components to function components and Custom Hooks, resolving critical rendering bottlenecks.",
+		"security.totals-caption": "25 findings, scored with CVSS v3.1",
+		"security.findings-title": "Types of findings",
+		"security.findings": [
+			"Unsupported component with a remote code execution vulnerability (verified by version, not exploited).",
+			"Personal data exposed without authentication.",
+			"Outdated remote access service with password authentication enabled.",
+			"CSRF token present in the form but never validated on the server.",
+			"No account lockout or rate limiting.",
+			"User enumeration through a public API.",
 		],
-		// Technologies translations
-		"technologies.prefix": "Some of my favorite",
-		"technologies.title": "Technologies",
+		"security.observation":
+			"The application code was reasonably well configured, but the underlying infrastructure had accumulated critical technical debt. Administrator passwords withstood brute force, and there was no exploitable SQL injection or XSS.",
+		"security.deliverables":
+			"Deliverables: report with evidence, CVSS v3.1 scoring, an end-to-end attack chain and remediations per platform.",
+		"security.note": "Information anonymized for confidentiality.",
+		// Technologies
+		"technologies.prefix": "My",
+		"technologies.title": "Stack",
 		"technologies.list": [
 			{
 				name: "React",
-				subtitle: "JavaScript library for building UI",
+				subtitle: "JavaScript library for building UIs",
 				description:
-					"A widely-adopted library maintained by Meta. It makes creating interactive UIs straightforward, efficiently updating and rendering just the right components when data changes.",
+					"Library for building interfaces from reusable components. It is the foundation of my frontends.",
 			},
 			{
 				name: "Next.js",
-				subtitle: "The React Framework for the Web",
+				subtitle: "The React framework for the web",
 				description:
-					"Used by some of the world's largest companies, Next.js enables you to create high-quality web applications with the power of React components.",
+					"Framework for applications with server-side rendering, routing and optimized deployment. I use it in my Markdown editor.",
 			},
 			{
-				name: "GraphQL",
-				subtitle: "Query language for your API",
+				name: "TypeScript",
+				subtitle: "JavaScript with types",
 				description:
-					"An open-source data query language originally developed by Facebook, GraphQL enables clients to request exactly the data they need, optimizing API performance and flexibility.",
+					"Adds static typing to JavaScript to catch errors before running the code and keep large codebases maintainable.",
 			},
 			{
 				name: "Tailwind CSS",
 				subtitle: "Utility-first CSS framework",
 				description:
-					"Highly regarded for its flexibility, Tailwind CSS provides low-level utility classes that allow developers to build fully custom designs without leaving their HTML.",
+					"Lets me build consistent, responsive interfaces quickly without leaving the HTML.",
 			},
 			{
-				name: "TypeScript",
-				subtitle: "JavaScript with syntax for types",
+				name: "Java",
+				subtitle: "Backend language",
 				description:
-					"Developed and maintained by Microsoft, TypeScript enhances JavaScript by adding static types, enabling developers to catch errors early and improving code quality.",
+					"The language behind my reservation system, built with Java 21.",
 			},
 			{
-				name: "Storybook",
-				subtitle: "UI component explorer",
+				name: "Spring Boot",
+				subtitle: "Java framework for backend services",
 				description:
-					"Widely used in the frontend development community, Storybook allows developers to build, test, and showcase UI components in isolation, making UI development more organized and efficient.",
+					"Framework for REST APIs and services. It is the core of my reservation system.",
 			},
 			{
-				name: "Jest",
-				subtitle: "Delightful JavaScript Testing",
+				name: "Node.js",
+				subtitle: "JavaScript on the server",
 				description:
-					"Favored by many large projects, Jest is a robust testing framework that offers a simple setup, extensive features, and out-of-the-box support for various JavaScript frameworks.",
+					"Runtime for APIs and tooling in JavaScript and TypeScript.",
 			},
 			{
-				name: "React Testing Library",
-				subtitle: "Simple and complete testing utilities",
+				name: "PostgreSQL",
+				subtitle: "Relational database",
 				description:
-					"Focused on testing React components from a user's perspective, this library promotes best practices by encouraging testing of the actual behavior of your application.",
+					"Database I use to persist data with transactional integrity.",
+			},
+			{
+				name: "Apache Kafka",
+				subtitle: "Event streaming platform",
+				description:
+					"I use it to coordinate concurrent reservations through events.",
+			},
+			{
+				name: "Docker",
+				subtitle: "Containers",
+				description:
+					"I package and deploy my applications in a reproducible way.",
+			},
+			{
+				name: "AWS",
+				subtitle: "Cloud platform",
+				description: "Deployment on EC2, plus hands-on labs with S3 and IAM.",
 			},
 		],
-		// Footer translations
+		// Credentials
+		"credentials.prefix": "Training and",
+		"credentials.title": "Credentials",
+		"credentials.ibm-title": "IBM Mainframe (z/OS)",
+		"credentials.in-progress": "In training: COBOL",
+		"credentials.aws-title": "AWS",
+		"credentials.aws-text":
+			"Deployment on EC2, a CI/CD pipeline with GitLab Runner and S3, and labs in Workshop Studio.",
+		"credentials.others-title": "Certifications",
+		// Footer
 		"footer.self-description":
-			"Crafting pixel-perfect and performant web experiences. Passionate about React, Next.js and modern frontend technologies.",
-		"footer.figma-title": "Pixel-Perfect Development",
-		"footer.figma-description":
-			"Curious about the design process? Compare this site with the original Figma I designed — slightly outdated now, but the blueprint this build was based on.",
-		"footer.figma-button-text": "View Figma Design",
-		"footer.copyright": "Designed & Developed by Cristian Farias.",
-		// 404 page translations
+			"Complete web applications, from the interface to the backend, with a focus on performance and security.",
+		"footer.blog-title": "Technical articles",
+		"footer.blog-description":
+			"I write about what I build: design patterns in TypeScript and asynchronous programming in JavaScript.",
+		"footer.blog-button-text": "Read the blog",
+		"footer.copyright": "Developed by Cristian Farias.",
+		// 404
 		"404.title": "Page Not Found",
 		"404.description":
-			"Oops! It seems you've wandered into a corrupted shrine.",
-		"404.button-text": "Teleport to the last visited Hyrule Shrine",
+			"The page you are looking for does not exist or has been moved.",
+		"404.button-text": "Back to home",
 	},
 	es: {
-		// Site translations
-		"site.title":
-			"Cristian Farias - Desarrollador Web React y Experto en Frontend",
+		// Site
+		"site.title": "Cristian Farias - Desarrollador Full-Stack",
 		"site.description":
-			"Cristian Farias, especializado en desarrollo web con 5+ años de experiencia en React y habilidades de liderazgo de equipo.",
+			"Desarrollador Full-Stack. Diseño, desarrollo y despliego aplicaciones web con React, Next.js, Java y Spring Boot, con foco en rendimiento y seguridad.",
 		"site.404-title": "Cristian Farias - Página no encontrada",
-		"site.404-description": "Esta ruta no ha sido encontrada.",
-		"seo.og-image-alt": "Retrato de Cristian Farias, Ingeniero Frontend.",
-		"seo.job-title": "Ingeniero Frontend",
-		// Header translations
+		"site.404-description": "Esta ruta no existe o fue movida.",
+		"seo.og-image-alt": "Retrato de Cristian Farias, Desarrollador Full-Stack.",
+		"seo.job-title": "Desarrollador Full-Stack",
+		// Header
 		"header.about-me": "Sobre mí",
-		"header.experience": "Experiencia",
+		"header.projects": "Proyectos",
+		"header.security": "Seguridad",
 		"header.technologies": "Tecnologías",
+		"header.credentials": "Formación",
 		"header.select-label": "Selecciona idioma",
 		"header.close-button-label": "Cerrar navegación",
-		// Hero translations
-		"hero.headline": "Desarrollador Full Stack",
-		"hero.badge": "Disponible para trabajar",
+		// Hero
+		"hero.headline": "Desarrollador Full-Stack",
 		"hero.description":
-			"Como Desarrollador Full-Stack, me especializo en diseñar y construir soluciones web integrales utilizando React, Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL y Spring Boot. Con un firme compromiso hacia las mejores prácticas de seguridad web, me enfoco en crear software responsivo, de alto rendimiento y centrado en brindar la mejor experiencia de usuario.",
+			"Diseño, desarrollo y despliego aplicaciones web completas, de la interfaz al backend, con foco en rendimiento y seguridad. Trabajo con React, Next.js, TypeScript, Java, Spring Boot, Node.js y PostgreSQL. Desarrollé un sistema de reservas con Kafka desplegado en AWS y realicé una auditoría de seguridad web con metodología PTES.",
 		"hero.download-button": "Descargar CV",
-		// Experience translations
-		"experience.prefix": "Resumen de mi",
-		"experience.title": "Experiencia profesional",
-		"experience.floqast-job-title": "Ingeniero Frontend",
-		"experience.floqast-job-achievements": [
-			"Construí y escalé componentes React para una arquitectura de micro-frontends que da soporte a más de 3.000 clientes enterprise (ej.: Zoom, Snowflake).",
-			"Integré agentes IA (Cursor, Claude Code) con context engineering y flujos de trabajo personalizados para enviar funcionalidades a producción ~2,5x más rápido, incluyendo la generación de tests automatizados.",
-			"Amplié el design system Flo-UI con más de 25 componentes React reutilizables usando patrones de Compound Components y Custom Hooks en Storybook, eliminando incidencias de regresión en 14 squads consumidores.",
+		// Projects
+		"projects.prefix": "Selección de",
+		"projects.title": "Proyectos",
+		"projects.list": [
+			{
+				title: "Sistema de reservas de asientos con Kafka",
+				label: "Proyecto personal",
+				achievements: [
+					"Diseñé un control de concurrencia basado en eventos: ante solicitudes simultáneas por un mismo asiento, solo una prospera.",
+					"Implementé actualización en vivo por WebSocket y 11 tests de integración con Testcontainers.",
+					"Lo desplegué en AWS EC2 con Docker.",
+				],
+			},
+			{
+				title: "Editor Markdown Online",
+				label: "Proyecto personal",
+				achievements: [
+					"Editor con previsualización en tiempo real, ejecutado íntegramente en el navegador.",
+					"Desplegado en Vercel, con el código disponible en GitHub.",
+				],
+			},
+			{
+				title: "Pipeline CI/CD en AWS",
+				label: "Laboratorio de AWS Workshop",
+				achievements: [
+					"Documenté y reproduje un pipeline GitLab CI/CD (build, test y despliegue a S3) con Runner en EC2 e IAM Instance Profile.",
+					"Diagnostiqué y resolví tres fallos encadenados del workshop original.",
+				],
+			},
 		],
-		"experience.kandui-job-title": "Líder de equipo React UI/UX",
-		"experience.kandui-job-achievements": [
-			"Lideré el equipo frontend de 5 ingenieros en una startup FinTech, definiendo el roadmap técnico para construir aplicaciones web de inversión desde cero.",
-			"Fui mentor de ingenieros junior y lideraba revisiones de código estrictas, mejorando la velocidad de entrega del equipo.",
+		"projects.view-code": "Ver código",
+		"projects.view-site": "Ver sitio",
+		// Security
+		"security.prefix": "Caso de estudio",
+		"security.title": "Auditoría de seguridad web",
+		"security.intro":
+			"Prueba de penetración de caja negra sobre la infraestructura web de una institución pública, con contrato y autorización formal, bajo metodología PTES.",
+		"security.totals": [
+			{ value: 6, label: "Críticos" },
+			{ value: 9, label: "Altos" },
+			{ value: 4, label: "Medios" },
+			{ value: 6, label: "Informativos" },
 		],
-		"experience.rg-corp-job-title": "Desarrollador web React",
-		"experience.rg-corp-job-achievements": [
-			"Desarrollé formularios de onboarding KYC accesibles (a11y) con React y TypeScript, aumentando la tasa de finalización del 56% hasta un ~97%.",
-			"Refactoricé +80 componentes React legacy basados en clases a componentes funcionales y Custom Hooks, resolviendo cuellos de botella críticos de renderizado.",
+		"security.totals-caption": "25 hallazgos, valorados con CVSS v3.1",
+		"security.findings-title": "Tipos de hallazgo",
+		"security.findings": [
+			"Componente sin soporte con vulnerabilidad de ejecución remota de código (verificada por versión, sin explotación).",
+			"Exposición de datos personales sin autenticación.",
+			"Servicio de acceso remoto desactualizado, con autenticación por contraseña habilitada.",
+			"Protección CSRF presente en el formulario pero sin validación en el servidor.",
+			"Ausencia de bloqueo de cuentas y limitación de intentos.",
+			"Enumeración de usuarios a través de una API pública.",
 		],
-		// Technologies translations
-		"technologies.prefix": "Algunas de mis",
-		"technologies.title": "Tecnologías favoritas",
+		"security.observation":
+			"El código de las aplicaciones estaba razonablemente bien configurado, pero la infraestructura subyacente acumulaba deuda técnica crítica. Las contraseñas administrativas resistieron la fuerza bruta y no hubo inyección SQL ni XSS explotable.",
+		"security.deliverables":
+			"Entregables: informe con evidencias, valoración CVSS v3.1, cadena de ataque de punta a punta y remediaciones por plataforma.",
+		"security.note": "Información anonimizada por confidencialidad.",
+		// Technologies
+		"technologies.prefix": "Mi",
+		"technologies.title": "Stack",
 		"technologies.list": [
 			{
 				name: "React",
-				subtitle: "Biblioteca para UI web y nativas",
+				subtitle: "Biblioteca para interfaces web",
 				description:
-					"Una biblioteca ampliamente adoptada y mantenida por Meta. Facilita la creación de interfaces de usuario interactivas, actualizando y renderizando de manera eficiente solo los componentes necesarios cuando los datos cambian.",
+					"Biblioteca para construir interfaces a partir de componentes reutilizables. Es la base de mis frontends.",
 			},
 			{
 				name: "Next.js",
 				subtitle: "Framework de React para la web",
 				description:
-					"Usado por algunas de las empresas más grandes del mundo, Next.js te permite crear aplicaciones web de alta calidad con el poder de los componentes de React.",
+					"Framework para aplicaciones con renderizado en servidor, rutas y despliegue optimizado. Lo uso en mi editor Markdown.",
 			},
 			{
-				name: "GraphQL",
-				subtitle: "Lenguaje de consultas para tu API",
+				name: "TypeScript",
+				subtitle: "JavaScript con tipos",
 				description:
-					"Un lenguaje de consulta de datos, siendo este de código abierto y desarrollado originalmente por Facebook, GraphQL permite a los clientes solicitar exactamente los datos que necesitan, optimizando el rendimiento y la flexibilidad de la API.",
+					"Añade tipado estático a JavaScript para detectar errores antes de ejecutar y mantener el código mantenible a medida que crece.",
 			},
 			{
 				name: "Tailwind CSS",
 				subtitle: "Framework CSS basado en utilidades",
 				description:
-					"Muy valorado por su flexibilidad, Tailwind CSS proporciona clases de utilidad de bajo nivel que permiten a los desarrolladores crear diseños completamente personalizados sin salir de su HTML.",
+					"Me permite construir interfaces responsive y consistentes con rapidez, sin salir del HTML.",
 			},
 			{
-				name: "TypeScript",
-				subtitle: "JavaScript con sintaxis para tipos",
+				name: "Java",
+				subtitle: "Lenguaje de backend",
 				description:
-					"Desarrollado y mantenido por Microsoft, TypeScript mejora JavaScript al agregar tipos estáticos, lo que permite a los desarrolladores detectar previamente los errores y mejorar la calidad del código.",
+					"El lenguaje con el que desarrollé mi sistema de reservas, en su versión 21.",
 			},
 			{
-				name: "Storybook",
-				subtitle: "Explorador de componentes UI",
+				name: "Spring Boot",
+				subtitle: "Framework de Java para backend",
 				description:
-					"Ampliamente utilizado en la comunidad de desarrollo frontend, Storybook permite a los desarrolladores construir, probar y mostrar componentes UI aislados, haciendo que el desarrollo de UI sea más organizado y eficiente.",
+					"Framework para APIs REST y servicios. Es el núcleo de mi sistema de reservas.",
 			},
 			{
-				name: "Jest",
-				subtitle: "Pruebas JavaScript atractivas",
+				name: "Node.js",
+				subtitle: "JavaScript en el servidor",
 				description:
-					"Preferido por muchos grandes proyectos, Jest es un framework robusto que ofrece una configuración simple, características extensas y soporte directo para varios frameworks de JavaScript.",
+					"Entorno de ejecución para APIs y herramientas en JavaScript y TypeScript.",
 			},
 			{
-				name: "React Testing Library",
-				subtitle: "Utilidades de prueba simples y completas",
+				name: "PostgreSQL",
+				subtitle: "Base de datos relacional",
 				description:
-					"Enfocada en probar componentes React desde la perspectiva del usuario, esta biblioteca promueve las mejores prácticas al incentivar pruebas del comportamiento real de tu aplicación.",
+					"Base de datos que uso para persistir información con integridad transaccional.",
+			},
+			{
+				name: "Apache Kafka",
+				subtitle: "Plataforma de eventos",
+				description:
+					"La uso para coordinar reservas concurrentes a través de eventos.",
+			},
+			{
+				name: "Docker",
+				subtitle: "Contenedores",
+				description:
+					"Empaqueto y despliego mis aplicaciones de forma reproducible.",
+			},
+			{
+				name: "AWS",
+				subtitle: "Nube",
+				description: "Despliegue en EC2 y laboratorios prácticos con S3 e IAM.",
 			},
 		],
-		// Footer translations
+		// Credentials
+		"credentials.prefix": "Credenciales y",
+		"credentials.title": "Formación",
+		"credentials.ibm-title": "IBM Mainframe (z/OS)",
+		"credentials.in-progress": "En formación: COBOL",
+		"credentials.aws-title": "AWS",
+		"credentials.aws-text":
+			"Despliegue en EC2, pipeline CI/CD con GitLab Runner y S3, y laboratorios en Workshop Studio.",
+		"credentials.others-title": "Certificaciones",
+		// Footer
 		"footer.self-description":
-			"Creando experiencias web precisas y eficientes. Apasionado por React, Next.js y tecnologías frontend modernas.",
-		"footer.figma-title": "Desarrollo Pixel-Perfect",
-		"footer.figma-description":
-			"¿Curioso sobre el proceso de diseño? Compara este sitio con el Figma original que diseñé — algo desactualizado hoy, pero es la base sobre la que se construyó.",
-		"footer.figma-button-text": "Ver diseño en Figma",
-		"footer.copyright": "Diseñado y desarrollado por Cristian Farias.",
-		// 404 page translations
+			"Aplicaciones web completas, de la interfaz al backend, con foco en rendimiento y seguridad.",
+		"footer.blog-title": "Artículos técnicos",
+		"footer.blog-description":
+			"Escribo sobre lo que aprendo: patrones de diseño en TypeScript y programación asíncrona en JavaScript.",
+		"footer.blog-button-text": "Leer el blog",
+		"footer.copyright": "Desarrollado por Cristian Farias.",
+		// 404
 		"404.title": "Página no encontrada",
-		"404.description": "¡Ups! Parece que has entrado en un santuario corrupto.",
-		"404.button-text": "Teletransportar al último santuario de Hyrule visitado",
+		"404.description": "La dirección que buscas no existe o fue movida.",
+		"404.button-text": "Volver al inicio",
 	},
 	pt: {
-		// Site translations
-		"site.title":
-			"Cristian Farias - Desenvolvedor Web React e especialista em frontend",
+		// Site
+		"site.title": "Cristian Farias - Desenvolvedor Full-Stack",
 		"site.description":
-			"Cristian Farias, especializado em desenvolvimento web com 5+ anos de experiência em React e habilidades de liderança de equipe.",
+			"Desenvolvedor Full-Stack. Projeto, desenvolvo e implanto aplicações web com React, Next.js, Java e Spring Boot, com foco em desempenho e segurança.",
 		"site.404-title": "Cristian Farias | Página não encontrada",
-		"site.404-description": "Esta rota não foi encontrada.",
-		"seo.og-image-alt": "Retrato de Cristian Farias, Engenheiro Frontend.",
-		"seo.job-title": "Engenheiro Frontend",
-		// Header translations
+		"site.404-description": "Esta rota não existe ou foi movida.",
+		"seo.og-image-alt": "Retrato de Cristian Farias, Desenvolvedor Full-Stack.",
+		"seo.job-title": "Desenvolvedor Full-Stack",
+		// Header
 		"header.about-me": "Sobre mim",
-		"header.experience": "Experiência",
+		"header.projects": "Projetos",
+		"header.security": "Segurança",
 		"header.technologies": "Tecnologias",
+		"header.credentials": "Formação",
 		"header.select-label": "Selecione o idioma",
 		"header.close-button-label": "Fechar navegação",
-		// Hero translations
-		"hero.headline": "Desenvolvedor Full Stack",
-		"hero.badge": "Disponível para trabalhar",
+		// Hero
+		"hero.headline": "Desenvolvedor Full-Stack",
 		"hero.description":
-			"Como desenvolvedor Full Stack, sou especializado em projetar e construir soluções web completas com React, Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL e Spring Boot. Com forte compromisso com as melhores práticas de segurança na web, foco em criar software responsivo e de alto desempenho, centrado em oferecer a melhor experiência ao usuário.",
+			"Projeto, desenvolvo e implanto aplicações web completas, da interface ao backend, com foco em desempenho e segurança. Trabalho com React, Next.js, TypeScript, Java, Spring Boot, Node.js e PostgreSQL. Desenvolvi um sistema de reservas com Kafka implantado na AWS e realizei uma auditoria de segurança web com a metodologia PTES.",
 		"hero.download-button": "Baixar CV",
-		// Experience translations
-		"experience.prefix": "Resumo da minha",
-		"experience.title": "Experiência Profissional",
-		"experience.floqast-job-title": "Engenheiro Frontend",
-		"experience.floqast-job-achievements": [
-			"Construí e escalei componentes React para uma arquitetura de micro-frontends que dá suporte a mais de 3.000 clientes enterprise (ex.: Zoom, Snowflake).",
-			"Integrei agentes de IA (Cursor, Claude Code) com context engineering e fluxos de trabalho personalizados para entregar funcionalidades em produção ~2,5x mais rápido, automatizando a geração de testes de ponta a ponta.",
-			"Expandi o design system Flo-UI com mais de 25 componentes React reutilizáveis usando padrões de Compound Components e Custom Hooks no Storybook, eliminando incidentes de regressão em 14 squads consumidores.",
+		// Projects
+		"projects.prefix": "Seleção de",
+		"projects.title": "Projetos",
+		"projects.list": [
+			{
+				title: "Sistema de reservas de assentos com Kafka",
+				label: "Projeto pessoal",
+				achievements: [
+					"Projetei um controle de concorrência baseado em eventos: diante de solicitações simultâneas pelo mesmo assento, apenas uma é bem-sucedida.",
+					"Implementei atualização em tempo real via WebSocket e 11 testes de integração com Testcontainers.",
+					"Implantei na AWS EC2 com Docker.",
+				],
+			},
+			{
+				title: "Editor Markdown Online",
+				label: "Projeto pessoal",
+				achievements: [
+					"Editor com pré-visualização em tempo real, executado inteiramente no navegador.",
+					"Implantado na Vercel, com o código disponível no GitHub.",
+				],
+			},
+			{
+				title: "Pipeline CI/CD na AWS",
+				label: "Laboratório do AWS Workshop",
+				achievements: [
+					"Documentei e reproduzi um pipeline GitLab CI/CD (build, teste e deploy no S3) com Runner no EC2 e IAM Instance Profile.",
+					"Diagnostiquei e resolvi três falhas encadeadas do workshop original.",
+				],
+			},
 		],
-		"experience.kandui-job-title": "Líder de Equipe React",
-		"experience.kandui-job-achievements": [
-			"Liderei o time frontend de 5 engenheiros em uma startup FinTech, arquitetando o roadmap técnico para construir aplicações web de investimento do zero.",
-			"Mentorei engenheiros juniores e apliquei revisões de código rigorosas, melhorando a velocidade de entrega do time.",
+		"projects.view-code": "Ver código",
+		"projects.view-site": "Ver site",
+		// Security
+		"security.prefix": "Estudo de caso",
+		"security.title": "Auditoria de segurança web",
+		"security.intro":
+			"Teste de intrusão de caixa-preta na infraestrutura web de uma instituição pública, com contrato e autorização formal, seguindo a metodologia PTES.",
+		"security.totals": [
+			{ value: 6, label: "Críticos" },
+			{ value: 9, label: "Altos" },
+			{ value: 4, label: "Médios" },
+			{ value: 6, label: "Informativos" },
 		],
-		"experience.rg-corp-job-title": "Desenvolvedor React",
-		"experience.rg-corp-job-achievements": [
-			"Desenvolvi formulários de onboarding KYC acessíveis (a11y) com React e TypeScript, aumentando a taxa de conclusão de 56% para ~97%.",
-			"Refatorei mais de 80 componentes React legados baseados em classes para componentes funcionais e Custom Hooks, resolvendo gargalos críticos de renderização.",
+		"security.totals-caption": "25 achados, avaliados com CVSS v3.1",
+		"security.findings-title": "Tipos de achados",
+		"security.findings": [
+			"Componente sem suporte com vulnerabilidade de execução remota de código (verificada pela versão, sem exploração).",
+			"Exposição de dados pessoais sem autenticação.",
+			"Serviço de acesso remoto desatualizado, com autenticação por senha habilitada.",
+			"Proteção CSRF presente no formulário, mas sem validação no servidor.",
+			"Ausência de bloqueio de contas e limitação de tentativas.",
+			"Enumeração de usuários por meio de uma API pública.",
 		],
-		// Technologies translations
-		"technologies.prefix": "Algumas das minhas",
-		"technologies.title": "Tecnologias Favoritas",
+		"security.observation":
+			"O código das aplicações estava razoavelmente bem configurado, mas a infraestrutura subjacente acumulava dívida técnica crítica. As senhas administrativas resistiram à força bruta, e não houve injeção SQL nem XSS explorável.",
+		"security.deliverables":
+			"Entregáveis: relatório com evidências, avaliação CVSS v3.1, cadeia de ataque de ponta a ponta e remediações por plataforma.",
+		"security.note": "Informações anonimizadas por confidencialidade.",
+		// Technologies
+		"technologies.prefix": "Meu",
+		"technologies.title": "Stack",
 		"technologies.list": [
 			{
 				name: "React",
-				subtitle: "Uma biblioteca JavaScript para construção de UI",
+				subtitle: "Biblioteca JavaScript para interfaces",
 				description:
-					"Uma biblioteca amplamente adotada mantida pelo Meta. Facilita a criação de UIs interativas, atualizando e renderizando de forma eficiente apenas os componentes necessários quando os dados mudam.",
+					"Biblioteca para construir interfaces a partir de componentes reutilizáveis. É a base dos meus frontends.",
 			},
 			{
 				name: "Next.js",
-				subtitle: "O framework React para a Web",
+				subtitle: "O framework React para a web",
 				description:
-					"Usado por algumas das maiores empresas do mundo, o Next.js permite criar aplicações web de alta qualidade com o poder dos componentes React.",
-			},
-			{
-				name: "GraphQL",
-				subtitle: "Uma linguagem de consulta para sua API",
-				description:
-					"Uma linguagem de consulta de dados de código aberto, originalmente desenvolvida pelo Facebook, que permite aos clientes solicitar exatamente os dados de que precisam, otimizando o desempenho e a flexibilidade da API.",
-			},
-			{
-				name: "Tailwind CSS",
-				subtitle: "Um framework CSS baseado em utilitários",
-				description:
-					"Muito valorizado por sua flexibilidade, o Tailwind CSS fornece classes utilitárias de baixo nível que permitem aos desenvolvedores criar designs totalmente personalizados sem sair do HTML.",
+					"Framework para aplicações com renderização no servidor, rotas e deploy otimizado. Uso no meu editor Markdown.",
 			},
 			{
 				name: "TypeScript",
-				subtitle: "JavaScript com sintaxe para tipos",
+				subtitle: "JavaScript com tipos",
 				description:
-					"Desenvolvido e mantido pela Microsoft, o TypeScript aprimora o JavaScript adicionando tipos estáticos, permitindo que os desenvolvedores detectem erros cedo e melhorem a qualidade do código.",
+					"Adiciona tipagem estática ao JavaScript para detectar erros antes de executar e manter o código sustentável conforme cresce.",
 			},
 			{
-				name: "Storybook",
-				subtitle: "Explorador de componentes UI",
+				name: "Tailwind CSS",
+				subtitle: "Framework CSS baseado em utilitários",
 				description:
-					"Ampliamente utilizado na comunidade de desenvolvimento frontend, o Storybook permite que os desenvolvedores construam, testem e mostrem componentes UI isoladamente, tornando o desenvolvimento de UI mais organizado e eficiente.",
+					"Permite construir interfaces responsivas e consistentes com rapidez, sem sair do HTML.",
 			},
 			{
-				name: "Jest",
-				subtitle: "Testes JavaScript agradáveis",
+				name: "Java",
+				subtitle: "Linguagem de backend",
 				description:
-					"Preferido por muitos grandes projetos, o Jest é um framework de testes robusto que oferece uma configuração simples, recursos extensivos e suporte nativo para vários frameworks JavaScript.",
+					"A linguagem com a qual desenvolvi meu sistema de reservas, na versão 21.",
 			},
 			{
-				name: "React Testing Library",
-				subtitle: "Utilitários de teste simples e completos",
+				name: "Spring Boot",
+				subtitle: "Framework Java para backend",
 				description:
-					"Focado em testar componentes React a partir da perspectiva do usuário, esta biblioteca promove as melhores práticas ao incentivar o teste do comportamento real da sua aplicação.",
+					"Framework para APIs REST e serviços. É o núcleo do meu sistema de reservas.",
+			},
+			{
+				name: "Node.js",
+				subtitle: "JavaScript no servidor",
+				description:
+					"Ambiente de execução para APIs e ferramentas em JavaScript e TypeScript.",
+			},
+			{
+				name: "PostgreSQL",
+				subtitle: "Banco de dados relacional",
+				description:
+					"Banco de dados que uso para persistir informações com integridade transacional.",
+			},
+			{
+				name: "Apache Kafka",
+				subtitle: "Plataforma de eventos",
+				description:
+					"Uso para coordenar reservas concorrentes por meio de eventos.",
+			},
+			{
+				name: "Docker",
+				subtitle: "Contêineres",
+				description:
+					"Empacoto e implanto minhas aplicações de forma reproduzível.",
+			},
+			{
+				name: "AWS",
+				subtitle: "Nuvem",
+				description: "Deploy no EC2 e laboratórios práticos com S3 e IAM.",
 			},
 		],
-		// Footer translations
+		// Credentials
+		"credentials.prefix": "Credenciais e",
+		"credentials.title": "Formação",
+		"credentials.ibm-title": "IBM Mainframe (z/OS)",
+		"credentials.in-progress": "Em formação: COBOL",
+		"credentials.aws-title": "AWS",
+		"credentials.aws-text":
+			"Deploy no EC2, pipeline CI/CD com GitLab Runner e S3, e laboratórios no Workshop Studio.",
+		"credentials.others-title": "Certificações",
+		// Footer
 		"footer.self-description":
-			"Criando experiências web precisas e eficientes. Apaixonado por React, Next.js e tecnologias frontend modernas.",
-		"footer.figma-title": "Desenvolvimento Pixel-Perfect",
-		"footer.figma-description":
-			"Curioso sobre o processo de design? Compare este site com o Figma original que projetei — um pouco desatualizado hoje, mas a base sobre a qual foi construído.",
-		"footer.figma-button-text": "Ver design no Figma",
-		"footer.copyright": "Projetado & Desenvolvido por Cristian Farias.",
-		// 404 page translations
+			"Aplicações web completas, da interface ao backend, com foco em desempenho e segurança.",
+		"footer.blog-title": "Artigos técnicos",
+		"footer.blog-description":
+			"Escrevo sobre o que construo: padrões de projeto em TypeScript e programação assíncrona em JavaScript.",
+		"footer.blog-button-text": "Ler o blog",
+		"footer.copyright": "Desenvolvido por Cristian Farias.",
+		// 404
 		"404.title": "Página Não Encontrada",
-		"404.description":
-			"Ops! Parece que você entrou em um santuário corrompido.",
-		"404.button-text":
-			"Teletransporte-se para o último santuário de Hyrule visitado",
+		"404.description": "O endereço que você procura não existe ou foi movido.",
+		"404.button-text": "Voltar ao início",
 	},
 };
