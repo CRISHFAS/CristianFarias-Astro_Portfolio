@@ -14,9 +14,9 @@ const languageLabel = languages[lang as keyof typeof languages];
 	class="sticky top-0 px-8 py-6 pb-8 z-40 transition-transform from-slate-900 via-[rgba(0,0,0,0.5)] to-transparent"
 >
 	<div class="flex items-center justify-between text-blue-300 font-medium text-sm tracking-wide 2xl:max-w-7xl mx-auto">
-		<p class="flex items-center text-2xl font-semibold text-blue-100">
-			cris-dev
-		</p>
+		<div class="flex items-center">
+			<img src="/logo.svg" alt="Logo de cris-dev" class="h-16 w-auto" />
+		</div>
 		<div class="flex items-center">
 			<div class="-my-1 ml-2 -mr-1 md:hidden">
 				<button
@@ -45,13 +45,23 @@ const languageLabel = languages[lang as keyof typeof languages];
 							</a>
 						</li>
 						<li>
-							<a href="#experience" class="hover:text-blue-100 p-4">
-								{t("header.experience")}
+							<a href="#projects" class="hover:text-blue-100 p-4">
+								{t("header.projects")}
+							</a>
+						</li>
+						<li>
+							<a href="#security" class="hover:text-blue-100 p-4">
+								{t("header.security")}
 							</a>
 						</li>
 						<li>
 							<a class="hover:text-blue-100 p-4" href="#technologies">
 								{t("header.technologies")}
+							</a>
+						</li>
+						<li>
+							<a href="#credentials" class="hover:text-blue-100 p-4">
+								{t("header.credentials")}
 							</a>
 						</li>
 					</ul>
@@ -110,13 +120,23 @@ const languageLabel = languages[lang as keyof typeof languages];
 				</a>
 			</li>
 			<li>
-				<a href="#experience" class="hover:text-sky-500">
-					{t("header.experience")}
+				<a href="#projects" class="hover:text-sky-500">
+					{t("header.projects")}
+				</a>
+			</li>
+			<li>
+				<a href="#security" class="hover:text-sky-500">
+					{t("header.security")}
 				</a>
 			</li>
 			<li>
 				<a class="hover:text-sky-500" href="#technologies">
 					{t("header.technologies")}
+				</a>
+			</li>
+			<li>
+				<a href="#credentials" class="hover:text-sky-500">
+					{t("header.credentials")}
 				</a>
 			</li>
 		</ul>
@@ -161,6 +181,13 @@ const languageLabel = languages[lang as keyof typeof languages];
 
 <script>
 	let lastScrollY = window.scrollY;
+
+	try {
+		const seg = location.pathname.split("/")[1]?.toLowerCase() ?? "";
+		localStorage.setItem("site-lang", ["es", "pt"].includes(seg) ? seg : "en");
+	} catch {
+		// Sin localStorage: la 404 usará otro criterio
+	}
 
 	const $ = (id: string) => document.getElementById(id)!;
 

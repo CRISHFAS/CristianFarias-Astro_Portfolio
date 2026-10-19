@@ -1,10 +1,16 @@
 ---
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
-import Button from "./Button.astro";
+import HoverButton from "./HoverButton.astro";
+import GitHubIcon from "./icons/GitHubIcon.astro";
+import LinkedInIcon from "./icons/LinkedInIcon.astro";
+import EmailIcon from "./icons/EmailIcon.astro";
 
 const CURRENT_YEAR = new Date().getFullYear();
-const FIGMA_LINK =
-	"https://www.figma.com/proto/eIwPqCDbxSF5soH8jIKgob/Untitled?node-id=176-117&t=KDC9krjsmPYtiNpp-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1";
+const BLOG_URL = "https://craffed-blog.hashnode.dev";
+
+const GITHUB_URL = "https://github.com/CRISHFAS";
+const LINKEDIN_URL = "https://www.linkedin.com/in/cristian-martin-farias/";
+const EMAIL_URL = "mailto:cristian.farias.martin@gmail.com";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -19,34 +25,72 @@ const t = useTranslations(lang);
 			<p class="text-center text-base text-pretty md:max-w-md md:text-left">
 				{t("footer.self-description")}
 			</p>
+			<div class="mt-5 flex justify-center gap-3 md:justify-start">
+				<HoverButton
+					py="py-0"
+					px="px-0"
+					size="size-11"
+					href={GITHUB_URL}
+					target="_blank"
+					ariaLabel="GitHub"
+				>
+					<GitHubIcon class="size-5" />
+				</HoverButton>
+				<HoverButton
+					py="py-0"
+					px="px-0"
+					size="size-11"
+					href={EMAIL_URL}
+					ariaLabel="Email"
+				>
+					<EmailIcon class="size-5" />
+				</HoverButton>
+				<HoverButton
+					py="py-0"
+					px="px-0"
+					size="size-11"
+					href={LINKEDIN_URL}
+					target="_blank"
+					ariaLabel="LinkedIn"
+				>
+					<LinkedInIcon class="size-4" />
+				</HoverButton>
+			</div>
 		</div>
 		<div class="space-y-6">
 			<div class="bg-linear-to-br from-[#2a2a2a] to-[#3a3a3a] rounded-lg p-6 shadow-lg border border-[#4a4a4a] hover:border-[#5a5a5a] transition-all duration-300 group">
 				<div class="flex items-center gap-3 mb-4 justify-center md:justify-start">
 					<svg
-						fill="#a259ff"
-						class="size-6"
+						fill="none"
+						class="size-6 text-blue-600"
+						stroke="currentColor"
+						stroke-width="1.5"
 						viewBox="0 0 24 24"
 						aria-hidden="true"
 						xmlns="http://www.w3.org/2000/svg"
 					>
-						<path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"></path>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"
+						></path>
 					</svg>
 					<span class="text-xl text-blue-50 font-semibold">
-						{t("footer.figma-title")}
+						{t("footer.blog-title")}
 					</span>
 				</div>
 				<p class="mb-5 text-center text-pretty md:text-left">
-					{t("footer.figma-description")}
+					{t("footer.blog-description")}
 				</p>
-				<Button
-					href={FIGMA_LINK}
-					classStyles="w-full py-3 justify-center md:justify-start md:py-2 md:w-fit"
+				<HoverButton
+					href={BLOG_URL}
+					target="_blank"
+					classStyles="w-full justify-center md:w-fit"
 				>
-					{t("footer.figma-button-text")}
+					{t("footer.blog-button-text")}
 					<svg
 						fill="none"
-						class="w-5 h-5 ml-2 text-blue-50"
+						class="w-5 h-5 ml-2"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
 						xmlns="http://www.w3.org/2000/svg"
@@ -58,12 +102,33 @@ const t = useTranslations(lang);
 							d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
 						></path>
 					</svg>
-				</Button>
+				</HoverButton>
 			</div>
 		</div>
 	</div>
-	<div class="mt-12 pt-4 border-t border-gray-800 text-center">
-		<p class="text-base text-gray-600 my-4">
+	<div class="mt-12 pt-4 border-t border-gray-800 flex flex-col items-center gap-4">
+		<a
+			href="#"
+			aria-label="Back to top"
+			class="size-11 rounded-full flex items-center justify-center text-gray-400 ring-1 ring-gray-700 transition-colors hover:text-[#00FF00] hover:ring-[#00FF00]"
+		>
+			<svg
+				width="20"
+				height="20"
+				viewBox="0 0 24 24"
+				fill="none"
+				aria-hidden="true"
+			>
+				<path
+					d="M12 19V5M5 12l7-7 7 7"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				></path>
+			</svg>
+		</a>
+		<p class="text-base text-gray-600 mb-4">
 			{`© ${CURRENT_YEAR} ${t("footer.copyright")}`}
 		</p>
 	</div>

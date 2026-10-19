@@ -72,14 +72,42 @@ const content = LANGS.map((lang) => {
 	const available = Array.from(sections, (s) => s.dataset.lang!);
 	const fallback = container.dataset.default!;
 
+	// 1) Si la ruta empieza por un idioma (/pt/..., /es/...), manda ese idioma
+	const fromPath = location.pathname.split("/")[1]?.toLowerCase() ?? "";
+
+	// 2) Si viene de otra página de este mismo sitio, se usa su idioma
+	let fromReferrer: string | undefined;
+	try {
+		const ref = new URL(document.referrer);
+		if (ref.origin === location.origin) {
+			const seg = ref.pathname.split("/")[1]?.toLowerCase() ?? "";
+			fromReferrer = available.includes(seg) ? seg : fallback;
+		}
+	} catch {
+		// Sin referrer (dirección escrita a mano)
+	}
+
+	// 3) El último idioma con el que se navegó por el sitio
+	let fromStorage: string | undefined;
+	try {
+		const saved = localStorage.getItem("site-lang") ?? "";
+		fromStorage = available.includes(saved) ? saved : undefined;
+	} catch {
+		// localStorage no disponible
+	}
+
+	// 4) El idioma del navegador
 	const browserLangs = navigator.languages?.length
 		? navigator.languages
 		: [navigator.language];
+	const fromBrowser = browserLangs
+		.map((l) => l.toLowerCase().split("-")[0])
+		.find((l) => available.includes(l));
 
-	const preferred =
-		browserLangs
-			.map((l) => l.toLowerCase().split("-")[0])
-			.find((l) => available.includes(l)) ?? fallback;
+	// 5) Y si nada coincide, el idioma por defecto
+	const preferred = available.includes(fromPath)
+		? fromPath
+		: (fromReferrer ?? fromStorage ?? fromBrowser ?? fallback);
 
 	sections.forEach((s) => {
 		s.hidden = s.dataset.lang !== preferred;
