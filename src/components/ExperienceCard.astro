@@ -8,6 +8,10 @@ const {
 	to,
 	achievements,
 	techList,
+	codeUrl,
+	siteUrl,
+	codeLabel = "Code",
+	siteLabel = "Site",
 	right = true,
 	classStyles = "",
 	...props
@@ -19,6 +23,19 @@ const dateFormater = new Intl.DateTimeFormat(lang, {
 	month: "long",
 	timeZone: "UTC",
 }).format;
+
+// Fechas opcionales: rango, solo inicio o nada
+const dateText =
+	from && to
+		? `${dateFormater(from)} – ${dateFormater(to)}`
+		: from
+			? dateFormater(from)
+			: null;
+
+const links = [
+	codeUrl && { href: codeUrl, label: codeLabel },
+	siteUrl && { href: siteUrl, label: siteLabel },
+].filter(Boolean) as { href: string; label: string }[];
 ---
 
 <article
@@ -29,9 +46,7 @@ const dateFormater = new Intl.DateTimeFormat(lang, {
 		{jobTitle}
 		<span class="text-blue-600 text-base font-medium sm:ml-2">• {company}</span>
 	</h3>
-	<time class="text-gray-500 font-light text-sm">
-		{dateFormater(from)} – {dateFormater(to)}
-	</time>
+	{dateText && <time class="text-gray-500 font-light text-sm">{dateText}</time>}
 	{achievements && achievements.length > 0 && (
 		<ul class="my-4 pl-5 list-disc marker:text-blue-600/70 font-light text-pretty text-sm leading-relaxed space-y-2 text-left">
 			{achievements.map((item: string) => (
@@ -46,4 +61,20 @@ const dateFormater = new Intl.DateTimeFormat(lang, {
 			</div>
 		))}
 	</div>
+	{links.length > 0 && (
+		<div class="flex flex-wrap gap-3 mt-5">
+			{links.map((link) => (
+				<a
+					href={link.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`${link.label} – ${jobTitle}`}
+					class="inline-flex items-center gap-1.5 text-sm font-medium text-blue-300 border-b border-blue-600/50 pb-0.5 transition-colors hover:text-blue-50 hover:border-blue-300"
+				>
+					{link.label}
+					<span aria-hidden="true">↗</span>
+				</a>
+			))}
+		</div>
+	)}
 </article>

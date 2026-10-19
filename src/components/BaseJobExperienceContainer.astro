@@ -9,6 +9,10 @@ const {
 	to,
 	achievements,
 	techList,
+	codeUrl,
+	siteUrl,
+	codeLabel,
+	siteLabel,
 } = Astro.props;
 
 const TAOS_IMG_CLASSES = `delay-[100ms] duration-[600ms] ${right ? "taos:translate-x-[50px]" : "taos:translate-x-[-50px]"} taos:opacity-0 [animation-iteration-count:infinite]`;
@@ -33,6 +37,10 @@ const TAOS_EXPERIENCE_CONTAINER_CLASSES = `delay-[130ms] duration-[900ms] ${righ
 		to={to}
 		achievements={achievements}
 		techList={techList}
+		codeUrl={codeUrl}
+		siteUrl={siteUrl}
+		codeLabel={codeLabel}
+		siteLabel={siteLabel}
 		classStyles={TAOS_EXPERIENCE_CONTAINER_CLASSES}
 		data-taos-offset="50"
 	/>
