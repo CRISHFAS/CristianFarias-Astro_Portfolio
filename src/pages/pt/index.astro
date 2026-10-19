@@ -2,10 +2,12 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Hero from "../../components/Hero.astro";
-import Experience from "../../components/Experience.astro";
+import Projects from "../../components/Projects.astro";
 import Technologies from "../../components/Technologies.astro";
 import Footer from "../../components/Footer.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import Security from "../../components/Security.astro";
+import Credentials from "../../components/Credentials.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -16,8 +18,10 @@ const t = useTranslations(lang);
 		<Header />
 		<div id="about-me" class="px-4 pb-12 md:px-8">
 			<Hero />
-			<Experience />
+			<Projects />
+			<Security />
 			<Technologies />
+			<Credentials />
 		</div>
 		<Footer />
 	</main>
