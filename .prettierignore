@@ -9,3 +9,4 @@ package.json
 CLAUDE.md
 .vscode/
 public/manifest.webmanifest
+.agents/
