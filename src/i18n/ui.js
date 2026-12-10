@@ -59,6 +59,30 @@ export const ui = {
 					"Diagnosed and fixed three chained failures in the original workshop.",
 				],
 			},
+			/*{
+				title: "CI/CD pipeline on AWS",
+				label: "AWS Workshop lab",
+				achievements: [
+					"Documented and reproduced a GitLab CI/CD pipeline (build, test and deploy to S3) with a Runner on EC2 and an IAM Instance Profile.",
+					"Diagnosed and fixed three chained failures in the original workshop.",
+				],
+			},
+			{
+				title: "CI/CD pipeline on AWS",
+				label: "AWS Workshop lab",
+				achievements: [
+					"Documented and reproduced a GitLab CI/CD pipeline (build, test and deploy to S3) with a Runner on EC2 and an IAM Instance Profile.",
+					"Diagnosed and fixed three chained failures in the original workshop.",
+				],
+			},
+			{
+				title: "CI/CD pipeline on AWS",
+				label: "AWS Workshop lab",
+				achievements: [
+					"Documented and reproduced a GitLab CI/CD pipeline (build, test and deploy to S3) with a Runner on EC2 and an IAM Instance Profile.",
+					"Diagnosed and fixed three chained failures in the original workshop.",
+				],
+			},*/
 		],
 		"projects.view-code": "View code",
 		"projects.view-site": "View site",
@@ -232,6 +256,30 @@ export const ui = {
 					"Diagnostiqué y resolví tres fallos encadenados del workshop original.",
 				],
 			},
+			/*{
+				title: "Pipeline CI/CD en AWS",
+				label: "Laboratorio de AWS Workshop",
+				achievements: [
+					"Documenté y reproduje un pipeline GitLab CI/CD (build, test y despliegue a S3) con Runner en EC2 e IAM Instance Profile.",
+					"Diagnostiqué y resolví tres fallos encadenados del workshop original.",
+				],
+			},
+			{
+				title: "Pipeline CI/CD en AWS",
+				label: "Laboratorio de AWS Workshop",
+				achievements: [
+					"Documenté y reproduje un pipeline GitLab CI/CD (build, test y despliegue a S3) con Runner en EC2 e IAM Instance Profile.",
+					"Diagnostiqué y resolví tres fallos encadenados del workshop original.",
+				],
+			},
+			{
+				title: "Pipeline CI/CD en AWS",
+				label: "Laboratorio de AWS Workshop",
+				achievements: [
+					"Documenté y reproduje un pipeline GitLab CI/CD (build, test y despliegue a S3) con Runner en EC2 e IAM Instance Profile.",
+					"Diagnostiqué y resolví tres fallos encadenados del workshop original.",
+				],
+			},*/
 		],
 		"projects.view-code": "Ver código",
 		"projects.view-site": "Ver sitio",
@@ -404,6 +452,30 @@ export const ui = {
 					"Diagnostiquei e resolvi três falhas encadeadas do workshop original.",
 				],
 			},
+			/*{
+				title: "Pipeline CI/CD na AWS",
+				label: "Laboratório do AWS Workshop",
+				achievements: [
+					"Documentei e reproduzi um pipeline GitLab CI/CD (build, teste e deploy no S3) com Runner no EC2 e IAM Instance Profile.",
+					"Diagnostiquei e resolvi três falhas encadeadas do workshop original.",
+				],
+			},
+			{
+				title: "Pipeline CI/CD na AWS",
+				label: "Laboratório do AWS Workshop",
+				achievements: [
+					"Documentei e reproduzi um pipeline GitLab CI/CD (build, teste e deploy no S3) com Runner no EC2 e IAM Instance Profile.",
+					"Diagnostiquei e resolvi três falhas encadeadas do workshop original.",
+				],
+			},
+			{
+				title: "Pipeline CI/CD na AWS",
+				label: "Laboratório do AWS Workshop",
+				achievements: [
+					"Documentei e reproduzi um pipeline GitLab CI/CD (build, teste e deploy no S3) com Runner no EC2 e IAM Instance Profile.",
+					"Diagnostiquei e resolvi três falhas encadeadas do workshop original.",
+				],
+			},*/
 		],
 		"projects.view-code": "Ver código",
 		"projects.view-site": "Ver site",
