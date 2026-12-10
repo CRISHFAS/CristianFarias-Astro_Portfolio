@@ -16,7 +16,7 @@ Stack: React, Next.js, TypeScript, Tailwind CSS, Java, Spring Boot, Node.js, Pos
 - [Portfolio (English)](https://cristianfarias-astro-portfolio.netlify.app/): Main site
 - [Portfolio (Español)](https://cristianfarias-astro-portfolio.netlify.app/es/): Spanish translation
 - [Portfolio (Português)](https://cristianfarias-astro-portfolio.netlify.app/pt/): Portuguese translation
-- [CV (PDF)](https://cristianfarias-astro-portfolio.netlify.app/cvs/cristian-farias-cv.pdf): Resume
+- [CV (PDF)](https://cristianfarias-astro-portfolio.netlify.app/cvs/CV-Cristian_Farias.pdf): Resume
 
 ## Projects
 
