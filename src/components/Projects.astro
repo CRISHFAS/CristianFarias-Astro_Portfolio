@@ -4,6 +4,7 @@ import SingleImageJobExperienceContainer from "./SingleImageJobExperienceContain
 import ReservasImage from "../images/reservas-kafka.jpg";
 import EditorImage from "../images/editor-markdown.jpg";
 import PipelineImage from "../images/gitlab-pipeline.jpg";
+import CryptoPriceTrackerImage from "../images/CryptoPriceTracker.png";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
@@ -12,34 +13,23 @@ const t = useTranslations(lang);
 interface ProjectText {
 	title: string;
 	label: string;
+	imageAlt: string;
 	achievements: string[];
 }
 
-// Textos traducidos (title, label, achievements), en el mismo orden que `projects`
 const texts = t("projects.list") as unknown as ProjectText[];
 
-// Datos que no se traducen: imagen, chips y enlaces
 const projects = [
 	{
 		img: ReservasImage,
 		imgSrc: "reservas-kafka.jpg",
-		imgAlt: "Seat reservation system with Kafka - application screenshot",
-		techList: [
-			"Java 21",
-			"Spring Boot",
-			"Kafka",
-			"PostgreSQL",
-			"React",
-			"Docker",
-			"AWS EC2",
-		],
+		techList: ["Java 21", "Spring Boot", "Kafka", "PostgreSQL", "React","Docker", "AWS EC2"],
 		codeUrl: "https://github.com/CRISHFAS/reservas-kafka",
 		siteUrl: undefined,
 	},
 	{
 		img: EditorImage,
 		imgSrc: "editor-markdown.jpg",
-		imgAlt: "Markdown Editor Online - application screenshot",
 		techList: ["Next.js", "React", "Tailwind CSS"],
 		codeUrl: "https://github.com/CRISHFAS/Editor-Markdown",
 		siteUrl: "https://editor-markdown-rho.vercel.app/",
@@ -47,35 +37,17 @@ const projects = [
 	{
 		img: PipelineImage,
 		imgSrc: "gitlab-pipeline.jpg",
-		imgAlt: "GitLab CI/CD pipeline on AWS - pipeline screenshot",
-		techList: ["GitLab CI", "AWS EC2", "S3", "IAM", "Docker"],
-		codeUrl: "https://github.com/CRISHFAS/gitlab-ci-cd-aws-workshop",
-		siteUrl: undefined,
-	},
-	/*{
-		img: PipelineImage,
-		imgSrc: "gitlab-pipeline.jpg",
-		imgAlt: "GitLab CI/CD pipeline on AWS - pipeline screenshot",
 		techList: ["GitLab CI", "AWS EC2", "S3", "IAM", "Docker"],
 		codeUrl: "https://github.com/CRISHFAS/gitlab-ci-cd-aws-workshop",
 		siteUrl: undefined,
 	},
 	{
-		img: PipelineImage,
-		imgSrc: "gitlab-pipeline.jpg",
-		imgAlt: "GitLab CI/CD pipeline on AWS - pipeline screenshot",
-		techList: ["GitLab CI", "AWS EC2", "S3", "IAM", "Docker"],
-		codeUrl: "https://github.com/CRISHFAS/gitlab-ci-cd-aws-workshop",
+		img: CryptoPriceTrackerImage,
+		imgSrc: "CryptoPriceTracker.png",
+		techList: ["Java 25", "Spring Boot 4.1.2", "Spring for Apache Kafka 4.1.2", "Apache Kafka 4.3.1 (KRaft)", "Docker Compose", "Server-Sent Events", "GitHub Codespaces"],
+		codeUrl: "https://github.com/CRISHFAS/crypto-price-tracker",
 		siteUrl: undefined,
-	},
-	{
-		img: PipelineImage,
-		imgSrc: "gitlab-pipeline.jpg",
-		imgAlt: "GitLab CI/CD pipeline on AWS - pipeline screenshot",
-		techList: ["GitLab CI", "AWS EC2", "S3", "IAM", "Docker"],
-		codeUrl: "https://github.com/CRISHFAS/gitlab-ci-cd-aws-workshop",
-		siteUrl: undefined,
-	},*/
+	},	
 ];
 ---
 
@@ -98,7 +70,7 @@ const projects = [
 				img={project.img}
 				imgSrc={project.imgSrc}
 				imgLoading="lazy"
-				imgAlt={project.imgAlt}
+				imgAlt={texts[i].imageAlt}
 				codeUrl={project.codeUrl}
 				siteUrl={project.siteUrl}
 				codeLabel={t("projects.view-code")}

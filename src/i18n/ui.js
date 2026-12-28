@@ -4,12 +4,10 @@ export const languages = {
 	pt: "Português",
 };
 
-// Mercado objetivo: Argentina / Latinoamérica -> español por defecto
 export const defaultLang = "en";
 
 export const ui = {
 	en: {
-		// Site
 		"site.title": "Cristian Farias - Full-Stack Developer",
 		"site.description":
 			"Full-Stack Developer. I design, build and deploy web applications with React, Next.js, Java and Spring Boot, focused on performance and security.",
@@ -17,7 +15,6 @@ export const ui = {
 		"site.404-description": "This route does not exist or has been moved.",
 		"seo.og-image-alt": "Portrait of Cristian Farias, Full-Stack Developer.",
 		"seo.job-title": "Full-Stack Developer",
-		// Header
 		"header.about-me": "About me",
 		"header.projects": "Projects",
 		"header.security": "Security",
@@ -25,18 +22,18 @@ export const ui = {
 		"header.credentials": "Credentials",
 		"header.select-label": "Select language",
 		"header.close-button-label": "Close navigation",
-		// Hero
+		"header.open-menu-label": "Open menu",
 		"hero.headline": "Full-Stack Developer",
 		"hero.description":
-			"I design, build and deploy complete web applications, from the interface to the backend, with a focus on performance and security. I work with React, Next.js, TypeScript, Java, Spring Boot, Node.js and PostgreSQL. I built a Kafka-based reservation system deployed on AWS and carried out a web security audit following the PTES methodology.",
+			"Full Stack Developer with over 3 years of experience in the design, development, and deployment of web applications, with a focus on performance, scalability, and security.",
 		"hero.download-button": "Download CV",
-		// Projects
 		"projects.prefix": "Selected",
 		"projects.title": "Projects",
 		"projects.list": [
 			{
 				title: "Seat reservation system with Kafka",
 				label: "Personal project",
+				imageAlt: "Screenshot of the Kafka seat reservation system",
 				achievements: [
 					"Designed event-based concurrency control: when several requests target the same seat at once, only one succeeds.",
 					"Implemented live updates over WebSocket and 11 integration tests with Testcontainers.",
@@ -46,6 +43,7 @@ export const ui = {
 			{
 				title: "Markdown Editor Online",
 				label: "Personal project",
+				imageAlt: "Screenshot of the Markdown editor",
 				achievements: [
 					"Editor with real-time preview, running entirely in the browser.",
 					"Deployed on Vercel, with the source code available on GitHub.",
@@ -54,39 +52,24 @@ export const ui = {
 			{
 				title: "CI/CD pipeline on AWS",
 				label: "AWS Workshop lab",
-				achievements: [
-					"Documented and reproduced a GitLab CI/CD pipeline (build, test and deploy to S3) with a Runner on EC2 and an IAM Instance Profile.",
-					"Diagnosed and fixed three chained failures in the original workshop.",
-				],
-			},
-			/*{
-				title: "CI/CD pipeline on AWS",
-				label: "AWS Workshop lab",
+				imageAlt: "Screenshot of the GitLab CI/CD pipeline on AWS",
 				achievements: [
 					"Documented and reproduced a GitLab CI/CD pipeline (build, test and deploy to S3) with a Runner on EC2 and an IAM Instance Profile.",
 					"Diagnosed and fixed three chained failures in the original workshop.",
 				],
 			},
 			{
-				title: "CI/CD pipeline on AWS",
-				label: "AWS Workshop lab",
+				title: "Crypto Price Tracker",
+				label: "Event-driven micro-app",
+				imageAlt: "Screenshot of the Crypto Price Tracker",
 				achievements: [
-					"Documented and reproduced a GitLab CI/CD pipeline (build, test and deploy to S3) with a Runner on EC2 and an IAM Instance Profile.",
-					"Diagnosed and fixed three chained failures in the original workshop.",
+					"A simulator publishes cryptocurrency prices to a Kafka topic; three independent consumers process them: one records each price and handles failures with a Dead Letter Topic, another streams prices to a web dashboard using Server-Sent Events, and a third calculates percentage changes and publishes them to a second topic.",
 				],
-			},
-			{
-				title: "CI/CD pipeline on AWS",
-				label: "AWS Workshop lab",
-				achievements: [
-					"Documented and reproduced a GitLab CI/CD pipeline (build, test and deploy to S3) with a Runner on EC2 and an IAM Instance Profile.",
-					"Diagnosed and fixed three chained failures in the original workshop.",
-				],
-			},*/
+			},			
+		
 		],
 		"projects.view-code": "View code",
 		"projects.view-site": "View site",
-		// Security
 		"security.prefix": "Case study",
 		"security.title": "Web security audit",
 		"security.intro":
@@ -112,7 +95,6 @@ export const ui = {
 		"security.deliverables":
 			"Deliverables: report with evidence, CVSS v3.1 scoring, an end-to-end attack chain and remediations per platform.",
 		"security.note": "Information anonymized for confidentiality.",
-		// Technologies
 		"technologies.prefix": "My",
 		"technologies.title": "Stack",
 		"technologies.list": [
@@ -182,7 +164,6 @@ export const ui = {
 				description: "Deployment on EC2, plus hands-on labs with S3 and IAM.",
 			},
 		],
-		// Credentials
 		"credentials.prefix": "Training and",
 		"credentials.title": "Credentials",
 		"credentials.ibm-title": "IBM Mainframe (z/OS)",
@@ -191,7 +172,6 @@ export const ui = {
 		"credentials.aws-text":
 			"Deployment on EC2, a CI/CD pipeline with GitLab Runner and S3, and labs in Workshop Studio.",
 		"credentials.others-title": "Certifications",
-		// Footer
 		"footer.self-description":
 			"Complete web applications, from the interface to the backend, with a focus on performance and security.",
 		"footer.blog-title": "Technical articles",
@@ -199,14 +179,13 @@ export const ui = {
 			"I write about what I build: design patterns in TypeScript and asynchronous programming in JavaScript.",
 		"footer.blog-button-text": "Read the blog",
 		"footer.copyright": "Developed by Cristian Farias.",
-		// 404
+		"footer.back-to-top-label": "Back to top",
 		"404.title": "Page Not Found",
 		"404.description":
 			"The page you are looking for does not exist or has been moved.",
 		"404.button-text": "Back to home",
 	},
 	es: {
-		// Site
 		"site.title": "Cristian Farias - Desarrollador Full-Stack",
 		"site.description":
 			"Desarrollador Full-Stack. Diseño, desarrollo y despliego aplicaciones web con React, Next.js, Java y Spring Boot, con foco en rendimiento y seguridad.",
@@ -214,7 +193,6 @@ export const ui = {
 		"site.404-description": "Esta ruta no existe o fue movida.",
 		"seo.og-image-alt": "Retrato de Cristian Farias, Desarrollador Full-Stack.",
 		"seo.job-title": "Desarrollador Full-Stack",
-		// Header
 		"header.about-me": "Sobre mí",
 		"header.projects": "Proyectos",
 		"header.security": "Seguridad",
@@ -222,18 +200,18 @@ export const ui = {
 		"header.credentials": "Formación",
 		"header.select-label": "Selecciona idioma",
 		"header.close-button-label": "Cerrar navegación",
-		// Hero
+		"header.open-menu-label": "Abrir menú",
 		"hero.headline": "Desarrollador Full-Stack",
 		"hero.description":
-			"Diseño, desarrollo y despliego aplicaciones web completas, de la interfaz al backend, con foco en rendimiento y seguridad. Trabajo con React, Next.js, TypeScript, Java, Spring Boot, Node.js y PostgreSQL. Desarrollé un sistema de reservas con Kafka desplegado en AWS y realicé una auditoría de seguridad web con metodología PTES.",
+			"Desarrollador Full Stack con más de 3 años de experiencia en el diseño, desarrollo y despliegue de aplicaciones web con foco en rendimiento, escalabilidad y seguridad.",
 		"hero.download-button": "Descargar CV",
-		// Projects
 		"projects.prefix": "Selección de",
 		"projects.title": "Proyectos",
 		"projects.list": [
 			{
 				title: "Sistema de reservas de asientos con Kafka",
 				label: "Proyecto personal",
+				imageAlt: "Captura de pantalla del sistema de reservas de asientos con Kafka",
 				achievements: [
 					"Diseñé un control de concurrencia basado en eventos: ante solicitudes simultáneas por un mismo asiento, solo una prospera.",
 					"Implementé actualización en vivo por WebSocket y 11 tests de integración con Testcontainers.",
@@ -243,6 +221,7 @@ export const ui = {
 			{
 				title: "Editor Markdown Online",
 				label: "Proyecto personal",
+				imageAlt: "Captura de pantalla del editor Markdown",
 				achievements: [
 					"Editor con previsualización en tiempo real, ejecutado íntegramente en el navegador.",
 					"Desplegado en Vercel, con el código disponible en GitHub.",
@@ -250,36 +229,21 @@ export const ui = {
 			},
 			{
 				title: "Pipeline CI/CD en AWS",
-				label: "Laboratorio de AWS Workshop",
-				achievements: [
-					"Documenté y reproduje un pipeline GitLab CI/CD (build, test y despliegue a S3) con Runner en EC2 e IAM Instance Profile.",
-					"Diagnostiqué y resolví tres fallos encadenados del workshop original.",
-				],
-			},
-			/*{
-				title: "Pipeline CI/CD en AWS",
-				label: "Laboratorio de AWS Workshop",
+				label: "AWS Workshop",
+				imageAlt: "Captura de pantalla del pipeline CI/CD de GitLab en AWS",
 				achievements: [
 					"Documenté y reproduje un pipeline GitLab CI/CD (build, test y despliegue a S3) con Runner en EC2 e IAM Instance Profile.",
 					"Diagnostiqué y resolví tres fallos encadenados del workshop original.",
 				],
 			},
 			{
-				title: "Pipeline CI/CD en AWS",
-				label: "Laboratorio de AWS Workshop",
+				title: "Crypto Price Tracker",
+				label: "Micro app de arquitectura orientada a eventos",
+				imageAlt: "Captura de pantalla de Crypto Price Tracker",
 				achievements: [
-					"Documenté y reproduje un pipeline GitLab CI/CD (build, test y despliegue a S3) con Runner en EC2 e IAM Instance Profile.",
-					"Diagnostiqué y resolví tres fallos encadenados del workshop original.",
+					"Un simulador publica precios de criptomonedas en un topic de Kafka; tres consumidores independientes los procesan: uno registra cada precio y aplica reintentos con Dead Letter Topic, otro los reenvía en vivo a un panel web mediante Server-Sent Events, y un tercero calcula la variación porcentual y la publica en un segundo topic.",
 				],
 			},
-			{
-				title: "Pipeline CI/CD en AWS",
-				label: "Laboratorio de AWS Workshop",
-				achievements: [
-					"Documenté y reproduje un pipeline GitLab CI/CD (build, test y despliegue a S3) con Runner en EC2 e IAM Instance Profile.",
-					"Diagnostiqué y resolví tres fallos encadenados del workshop original.",
-				],
-			},*/
 		],
 		"projects.view-code": "Ver código",
 		"projects.view-site": "Ver sitio",
@@ -396,6 +360,7 @@ export const ui = {
 			"Escribo sobre lo que aprendo: patrones de diseño en TypeScript y programación asíncrona en JavaScript.",
 		"footer.blog-button-text": "Leer el blog",
 		"footer.copyright": "Desarrollado por Cristian Farias.",
+		"footer.back-to-top-label": "Volver arriba",
 		// 404
 		"404.title": "Página no encontrada",
 		"404.description": "La dirección que buscas no existe o fue movida.",
@@ -418,10 +383,11 @@ export const ui = {
 		"header.credentials": "Formação",
 		"header.select-label": "Selecione o idioma",
 		"header.close-button-label": "Fechar navegação",
+		"header.open-menu-label": "Abrir menu",
 		// Hero
 		"hero.headline": "Desenvolvedor Full-Stack",
 		"hero.description":
-			"Projeto, desenvolvo e implanto aplicações web completas, da interface ao backend, com foco em desempenho e segurança. Trabalho com React, Next.js, TypeScript, Java, Spring Boot, Node.js e PostgreSQL. Desenvolvi um sistema de reservas com Kafka implantado na AWS e realizei uma auditoria de segurança web com a metodologia PTES.",
+			"Desenvolvedor Full Stack com mais de 3 anos de experiência no design, desenvolvimento e implantação de aplicações web, com foco em desempenho, escalabilidade e segurança.",
 		"hero.download-button": "Baixar CV",
 		// Projects
 		"projects.prefix": "Seleção de",
@@ -430,6 +396,7 @@ export const ui = {
 			{
 				title: "Sistema de reservas de assentos com Kafka",
 				label: "Projeto pessoal",
+				imageAlt: "Captura de tela do sistema de reservas de assentos com Kafka",
 				achievements: [
 					"Projetei um controle de concorrência baseado em eventos: diante de solicitações simultâneas pelo mesmo assento, apenas uma é bem-sucedida.",
 					"Implementei atualização em tempo real via WebSocket e 11 testes de integração com Testcontainers.",
@@ -439,6 +406,7 @@ export const ui = {
 			{
 				title: "Editor Markdown Online",
 				label: "Projeto pessoal",
+				imageAlt: "Captura de tela do editor Markdown",
 				achievements: [
 					"Editor com pré-visualização em tempo real, executado inteiramente no navegador.",
 					"Implantado na Vercel, com o código disponível no GitHub.",
@@ -447,35 +415,20 @@ export const ui = {
 			{
 				title: "Pipeline CI/CD na AWS",
 				label: "Laboratório do AWS Workshop",
-				achievements: [
-					"Documentei e reproduzi um pipeline GitLab CI/CD (build, teste e deploy no S3) com Runner no EC2 e IAM Instance Profile.",
-					"Diagnostiquei e resolvi três falhas encadeadas do workshop original.",
-				],
-			},
-			/*{
-				title: "Pipeline CI/CD na AWS",
-				label: "Laboratório do AWS Workshop",
+				imageAlt: "Captura de tela do pipeline CI/CD do GitLab na AWS",
 				achievements: [
 					"Documentei e reproduzi um pipeline GitLab CI/CD (build, teste e deploy no S3) com Runner no EC2 e IAM Instance Profile.",
 					"Diagnostiquei e resolvi três falhas encadeadas do workshop original.",
 				],
 			},
 			{
-				title: "Pipeline CI/CD na AWS",
-				label: "Laboratório do AWS Workshop",
+				title: "Crypto Price Tracker",
+				label: "Micro app de arquitetura orientada a eventos",
+				imageAlt: "Captura de tela do Crypto Price Tracker",
 				achievements: [
-					"Documentei e reproduzi um pipeline GitLab CI/CD (build, teste e deploy no S3) com Runner no EC2 e IAM Instance Profile.",
-					"Diagnostiquei e resolvi três falhas encadeadas do workshop original.",
+					"Um simulador publica preços de criptomoedas em um tópico do Kafka; três consumidores independentes os processam: um registra cada preço e trata falhas com um Dead Letter Topic, outro transmite os preços em tempo real para um painel web via Server-Sent Events, e um terceiro calcula a variação percentual e a publica em um segundo tópico.",
 				],
 			},
-			{
-				title: "Pipeline CI/CD na AWS",
-				label: "Laboratório do AWS Workshop",
-				achievements: [
-					"Documentei e reproduzi um pipeline GitLab CI/CD (build, teste e deploy no S3) com Runner no EC2 e IAM Instance Profile.",
-					"Diagnostiquei e resolvi três falhas encadeadas do workshop original.",
-				],
-			},*/
 		],
 		"projects.view-code": "Ver código",
 		"projects.view-site": "Ver site",
@@ -592,6 +545,7 @@ export const ui = {
 			"Escrevo sobre o que construo: padrões de projeto em TypeScript e programação assíncrona em JavaScript.",
 		"footer.blog-button-text": "Ler o blog",
 		"footer.copyright": "Desenvolvido por Cristian Farias.",
+		"footer.back-to-top-label": "Voltar ao topo",
 		// 404
 		"404.title": "Página Não Encontrada",
 		"404.description": "O endereço que você procura não existe ou foi movido.",
