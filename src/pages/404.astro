@@ -7,16 +7,16 @@ import Layout from "../layouts/Layout.astro";
 
 const LANGS = ["es", "en", "pt"] as const;
 
-// Título y descripción del <head> en el idioma por defecto (la página es estática)
 const tDefault = useTranslations(defaultLang);
 
-// Textos de cada idioma, generados en el build
 const content = LANGS.map((lang) => {
 	const t = useTranslations(lang);
 	return {
 		lang,
 		title: t("404.title"),
 		description: t("404.description"),
+		headTitle: t("site.404-title"),
+		headDescription: t("site.404-description"),
 		button: t("404.button-text"),
 		href: lang === defaultLang ? `${BASE_URL}/` : `${BASE_URL}/${lang}/`,
 	};
@@ -42,7 +42,12 @@ const content = LANGS.map((lang) => {
 			</div>
 
 			{content.map((item) => (
-				<div data-lang={item.lang} hidden={item.lang !== defaultLang}>
+				<div
+					data-lang={item.lang}
+					data-head-title={item.headTitle}
+					data-head-description={item.headDescription}
+					hidden={item.lang !== defaultLang}
+				>
 					<h2 class="text-4xl font-bold text-blue-50 mb-4">{item.title}</h2>
 					<p class="text-xl mb-8">{item.description}</p>
 					<div class="flex justify-center space-x-4 mb-8">
@@ -72,10 +77,8 @@ const content = LANGS.map((lang) => {
 	const available = Array.from(sections, (s) => s.dataset.lang!);
 	const fallback = container.dataset.default!;
 
-	// 1) Si la ruta empieza por un idioma (/pt/..., /es/...), manda ese idioma
 	const fromPath = location.pathname.split("/")[1]?.toLowerCase() ?? "";
 
-	// 2) Si viene de otra página de este mismo sitio, se usa su idioma
 	let fromReferrer: string | undefined;
 	try {
 		const ref = new URL(document.referrer);
@@ -84,19 +87,15 @@ const content = LANGS.map((lang) => {
 			fromReferrer = available.includes(seg) ? seg : fallback;
 		}
 	} catch {
-		// Sin referrer (dirección escrita a mano)
 	}
 
-	// 3) El último idioma con el que se navegó por el sitio
 	let fromStorage: string | undefined;
 	try {
 		const saved = localStorage.getItem("site-lang") ?? "";
 		fromStorage = available.includes(saved) ? saved : undefined;
 	} catch {
-		// localStorage no disponible
 	}
 
-	// 4) El idioma del navegador
 	const browserLangs = navigator.languages?.length
 		? navigator.languages
 		: [navigator.language];
@@ -104,7 +103,6 @@ const content = LANGS.map((lang) => {
 		.map((l) => l.toLowerCase().split("-")[0])
 		.find((l) => available.includes(l));
 
-	// 5) Y si nada coincide, el idioma por defecto
 	const preferred = available.includes(fromPath)
 		? fromPath
 		: (fromReferrer ?? fromStorage ?? fromBrowser ?? fallback);
@@ -112,5 +110,26 @@ const content = LANGS.map((lang) => {
 	sections.forEach((s) => {
 		s.hidden = s.dataset.lang !== preferred;
 	});
+	const selected = Array.from(sections).find(
+		(section) => section.dataset.lang === preferred,
+	);
+	if (!selected) throw new Error(`Missing 404 content for language: ${preferred}`);
+
+	const headTitle = selected.dataset.headTitle!;
+	const headDescription = selected.dataset.headDescription!;
+	document.title = headTitle;
+	document.querySelector<HTMLMetaElement>('meta[name="description"]')!.content =
+		headDescription;
+	document.querySelector<HTMLMetaElement>('meta[property="og:title"]')!.content =
+		headTitle;
+	document.querySelector<HTMLMetaElement>(
+		'meta[property="og:description"]',
+	)!.content = headDescription;
+	document.querySelector<HTMLMetaElement>(
+		'meta[name="twitter:title"]',
+	)!.content = headTitle;
+	document.querySelector<HTMLMetaElement>(
+		'meta[name="twitter:description"]',
+	)!.content = headDescription;
 	document.documentElement.lang = preferred;
 </script>

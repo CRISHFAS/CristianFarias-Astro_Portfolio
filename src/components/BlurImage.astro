@@ -37,8 +37,6 @@ const placeholder = match ? `${BASE_URL}/${match[1]}-small${match[2]}` : null;
 		overflow: hidden;
 	}
 
-	/* Placeholder: la miniatura ampliada y desenfocada (oculta los píxeles).
-	   El scale evita que los bordes del desenfoque se vean claros. */
 	.blur-placeholder::before {
 		content: "";
 		position: absolute;
@@ -56,7 +54,6 @@ const placeholder = match ? `${BASE_URL}/${match[1]}-small${match[2]}` : null;
 		opacity: 0;
 	}
 
-	/* La imagen real aparece encima con un fundido suave */
 	.blur-placeholder > img {
 		position: relative;
 		z-index: 1;

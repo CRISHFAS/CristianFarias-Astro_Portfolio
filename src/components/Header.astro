@@ -21,7 +21,7 @@ const languageLabel = languages[lang as keyof typeof languages];
 			<div class="-my-1 ml-2 -mr-1 md:hidden">
 				<button
 					id="mobile-menu-open-button"
-					aria-label="Open menu"
+					aria-label={t("header.open-menu-label")}
 					type="button"
 					class="text-slate-500 w-8 h-8 flex items-center justify-center hover:text-blue-100"
 				>
@@ -186,7 +186,6 @@ const languageLabel = languages[lang as keyof typeof languages];
 		const seg = location.pathname.split("/")[1]?.toLowerCase() ?? "";
 		localStorage.setItem("site-lang", ["es", "pt"].includes(seg) ? seg : "en");
 	} catch {
-		// Sin localStorage: la 404 usará otro criterio
 	}
 
 	const $ = (id: string) => document.getElementById(id)!;
@@ -220,7 +219,6 @@ const languageLabel = languages[lang as keyof typeof languages];
 		{ passive: true },
 	);
 
-	// Menú móvil
 	$("mobile-menu-open-button").addEventListener("click", () =>
 		setHidden(mobileMenu, false),
 	);
@@ -236,7 +234,6 @@ const languageLabel = languages[lang as keyof typeof languages];
 			a.addEventListener("click", () => setHidden(mobileMenu, true)),
 		);
 
-	// Dropdowns de idioma
 	for (const { menu, button } of dropdowns) {
 		button.addEventListener("click", () =>
 			setHidden(menu, !menu.classList.contains("hidden"), button),

@@ -6,7 +6,7 @@ import LinkedInIcon from "./icons/LinkedInIcon.astro";
 import EmailIcon from "./icons/EmailIcon.astro";
 
 const CURRENT_YEAR = new Date().getFullYear();
-const BLOG_URL = "https://craffed-blog.hashnode.dev";
+const BLOG_URL = "https://craffedblog.hashnode.dev/";
 
 const GITHUB_URL = "https://github.com/CRISHFAS";
 const LINKEDIN_URL = "https://www.linkedin.com/in/cristian-martin-farias/";
@@ -109,7 +109,7 @@ const t = useTranslations(lang);
 	<div class="mt-12 pt-4 border-t border-gray-800 flex flex-col items-center gap-4">
 		<a
 			href="#"
-			aria-label="Back to top"
+			aria-label={t("footer.back-to-top-label")}
 			class="size-11 rounded-full flex items-center justify-center text-gray-400 ring-1 ring-gray-700 transition-colors hover:text-[#00FF00] hover:ring-[#00FF00]"
 		>
 			<svg

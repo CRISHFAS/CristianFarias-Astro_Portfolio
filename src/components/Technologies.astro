@@ -15,8 +15,6 @@ const techList = ui[lang as keyof typeof ui][
 	"technologies.list"
 ] as readonly TechInfo[];
 
-// Los nombres deben coincidir exactamente con `name` en technologies.list de ui.js.
-// Las clases de Tailwind deben escribirse completas (no construirlas con strings).
 const TECH_CONFIG = [
 	{ name: "React", classStyles: "bg-black", icon: "react-icon.svg" },
 	{ name: "Next.js", classStyles: "bg-[#D9D9D9]", icon: "nextjs-icon.svg" },
@@ -160,7 +158,6 @@ const TECH_LIST = TECH_CONFIG.map(({ name, classStyles, icon }) => {
 	const infoContainer = $("tech-info-container");
 	const FADE_OUT_MS = 140;
 	const HOVER_DELAY_MS = 90;
-	// En escritorio (ratón) basta con pasar el cursor; en táctil, se toca
 	const canHover = window.matchMedia(
 		"(hover: hover) and (pointer: fine)",
 	).matches;
@@ -173,7 +170,6 @@ const TECH_LIST = TECH_CONFIG.map(({ name, classStyles, icon }) => {
 		if (clickedTechnology.name === currentName) return;
 		currentName = clickedTechnology.name;
 
-		// Manage active indicators (immediate feedback)
 		document
 			.querySelectorAll("[data-circle-active-indicator]")
 			.forEach((indicator) => {
@@ -193,13 +189,11 @@ const TECH_LIST = TECH_CONFIG.map(({ name, classStyles, icon }) => {
 		circleActiveIndicator?.classList.add("absolute");
 		iconContainerActiveIndicator?.classList.add("shadow-blue-600");
 
-		// Phase 1: fade the panel out
 		window.clearTimeout(swapTimer);
 		infoContainer.classList.remove("tech-info-entering");
 		void infoContainer.offsetWidth;
 		infoContainer.classList.add("tech-info-leaving");
 
-		// Phase 2: once invisible, swap content and fade back in
 		swapTimer = window.setTimeout(() => {
 			const img = $("details-icon") as HTMLImageElement;
 			const techInfoLeftContainer = $("tech-info-left-container");

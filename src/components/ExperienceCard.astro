@@ -24,7 +24,6 @@ const dateFormater = new Intl.DateTimeFormat(lang, {
 	timeZone: "UTC",
 }).format;
 
-// Fechas opcionales: rango, solo inicio o nada
 const dateText =
 	from && to
 		? `${dateFormater(from)} – ${dateFormater(to)}`
