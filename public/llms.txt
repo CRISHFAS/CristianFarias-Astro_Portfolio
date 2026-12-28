@@ -8,7 +8,7 @@ Stack: React, Next.js, TypeScript, Tailwind CSS, Java, Spring Boot, Node.js, Pos
 
 - [LinkedIn](https://www.linkedin.com/in/cristian-martin-farias/): Professional profile
 - [GitHub](https://github.com/CRISHFAS): Source code and projects
-- [Technical blog](https://craffed-blog.hashnode.dev): Articles on TypeScript design patterns and asynchronous JavaScript
+- [Technical blog](https://craffedblog.hashnode.dev/): Articles on TypeScript design patterns and asynchronous JavaScript
 - [Email](mailto:cristian.farias.martin@gmail.com): Direct contact
 
 ## Portfolio

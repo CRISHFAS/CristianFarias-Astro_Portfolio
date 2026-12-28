@@ -4,7 +4,6 @@ import sitemap from "@astrojs/sitemap";
 import robotsTxt from "astro-robots-txt";
 import { defaultLang } from "./src/i18n/ui";
 
-// https://astro.build/config
 export default defineConfig({
 	site: "https://cristianfarias-astro-portfolio.netlify.app/",
 	vite: {
